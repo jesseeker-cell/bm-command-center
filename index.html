@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Mastery 2026 — Command Center</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --card-hover: #1c2333;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-dim: #b1bac4;
+    --orange: #f97316;
+    --cyan: #00e5ff;
+    --gold: #f0b429;
+    --green: #3fb950;
+    --blue: #4a90d9;
+    --purple: #a371f7;
+    --pink: #ff3b7f;
+    --red: #f85149;
+    --sidebar-w: 260px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ============ SIDEBAR ============ */
+  .sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: #0a0d12;
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar-brand {
+    padding: 28px 20px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-brand .logo-text {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+  }
+  .sidebar-brand .logo-text span { color: var(--orange); }
+  .sidebar-brand .event-info {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* Progress bar */
+  .campaign-progress {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .progress-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+  .progress-bar-track {
+    height: 8px;
+    background: var(--card);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--orange), var(--gold));
+    transition: width 0.5s ease;
+  }
+  .progress-numbers {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+  .progress-numbers .sold { color: var(--orange); font-weight: 700; }
+  .progress-numbers .goal { color: var(--text-dim); }
+
+  /* Nav */
+  .sidebar-nav { padding: 12px 0; flex: 1; }
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 16px 20px 6px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dim);
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.03); color: var(--text); }
+  .nav-item.active { color: var(--text); background: rgba(255,255,255,0.05); border-left-color: var(--orange); }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nav-item .nav-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: rgba(249,115,22,0.15);
+    color: var(--orange);
+  }
+  .nav-badge.live { background: rgba(63,185,80,0.15); color: var(--green); }
+  .nav-badge.risk { background: rgba(248,81,73,0.15); color: var(--red); }
+
+  .sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ============ MAIN CONTENT ============ */
+  .main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .hero {
+    padding: 60px 60px 50px;
+    background: linear-gradient(135deg, #0d1117 0%, #1a1e2e 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(249,115,22,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--orange); }
+  .subtitle {
+    font-size: 16px;
+    color: var(--text-dim);
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+  .hero-bar {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--orange), var(--gold));
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .hero-stat .number {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .hero-stat .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+  .number.orange { color: var(--orange); }
+  .number.cyan { color: var(--cyan); }
+  .number.gold { color: var(--gold); }
+  .number.green { color: var(--green); }
+  .number.red { color: var(--red); }
+  .number.pink { color: var(--pink); }
+
+  .content { padding: 40px 60px; max-width: 1200px; }
+
+  .section { margin-bottom: 48px; }
+  .section-number {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+  .section h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+  .section p { color: var(--text-dim); max-width: 800px; }
+
+  .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+  .card-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .card-grid.four { grid-template-columns: repeat(4, 1fr); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    transition: background 0.15s;
+  }
+  .card:hover { background: var(--card-hover); }
+  .card-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    border-radius: 12px 0 0 12px;
+  }
+  .card-accent.orange { background: var(--orange); }
+  .card-accent.cyan { background: var(--cyan); }
+  .card-accent.gold { background: var(--gold); }
+  .card-accent.green { background: var(--green); }
+  .card-accent.pink { background: var(--pink); }
+  .card-accent.red { background: var(--red); }
+  .card-accent.purple { background: var(--purple); }
+  .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--text-dim); }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .tag.orange { background: rgba(249,115,22,0.15); color: var(--orange); }
+  .tag.cyan { background: rgba(0,229,255,0.15); color: var(--cyan); }
+  .tag.gold { background: rgba(240,180,41,0.15); color: var(--gold); }
+  .tag.green { background: rgba(63,185,80,0.15); color: var(--green); }
+  .tag.pink { background: rgba(255,59,127,0.15); color: var(--pink); }
+  .tag.red { background: rgba(248,81,73,0.15); color: var(--red); }
+  .tag.purple { background: rgba(163,113,247,0.15); color: var(--purple); }
+
+  .principle-box {
+    background: rgba(249,115,22,0.05);
+    border: 1px solid rgba(249,115,22,0.15);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .principle-box h4 { font-size: 13px; font-weight: 700; color: var(--orange); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+  .principle-box p { font-size: 14px; color: var(--text-dim); }
+
+  .quote {
+    border-left: 3px solid var(--orange);
+    padding: 16px 24px;
+    background: rgba(249,115,22,0.04);
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: var(--text);
+  }
+
+  .id-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .id-table td { padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .id-table td:first-child { color: var(--text-dim); font-weight: 600; width: 200px; }
+
+  .asset-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .asset-table th { text-align: left; padding: 10px 16px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); border-bottom: 2px solid var(--border); }
+  .asset-table td { padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
+
+  .channel-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+  .channel-name { width: 60px; font-weight: 700; font-size: 13px; }
+  .channel-bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+  .channel-bar-fill { height: 100%; border-radius: 4px; }
+  .channel-pct { width: 50px; font-weight: 700; font-size: 13px; text-align: right; }
+  .channel-detail { width: 200px; font-size: 12px; color: var(--text-dim); text-align: right; }
+
+  .funnel-step { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .funnel-step:last-child { border-bottom: none; }
+  .funnel-num { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; flex-shrink: 0; }
+  .funnel-arrow { color: var(--text-dim); font-size: 20px; }
+
+  .guardrail-list { list-style: none; padding: 0; }
+  .guardrail-list li { padding: 6px 0 6px 20px; position: relative; font-size: 14px; color: var(--text-dim); }
+  .guardrail-list.do li::before { content: '+'; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+  .guardrail-list.dont li::before { content: '-'; position: absolute; left: 0; color: var(--red); font-weight: 800; }
+
+  .headline-option { padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .hl { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .rationale { font-size: 13px; color: var(--text-dim); }
+
+  .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+  .metric-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
+  .metric-card .metric-value { font-size: 32px; font-weight: 800; }
+  .metric-card .metric-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== SIDEBAR ==================== -->
+<div class="sidebar">
+  <div class="sidebar-brand">
+    <div class="logo-text">Business <span>Mastery</span></div>
+    <div class="event-info">Aug 12-16, 2026 &middot; Palm Beach</div>
+  </div>
+
+  <div class="campaign-progress">
+    <div class="progress-label">2026 Ticket Sales</div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" style="width: 19.6%;"></div>
+    </div>
+    <div class="progress-numbers">
+      <span class="sold">237 sold (19.6%)</span>
+      <span class="goal">1,208 goal</span>
+    </div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Command Center</div>
+    <div class="nav-item active" data-tab="overview">
+      <div class="nav-dot" style="background: var(--orange);"></div>
+      Overview
+      <span class="nav-badge risk">AT RISK</span>
+    </div>
+    <div class="nav-item" data-tab="funnel">
+      <div class="nav-dot" style="background: var(--cyan);"></div>
+      Sales Funnel
+    </div>
+    <div class="nav-item" data-tab="content">
+      <div class="nav-dot" style="background: var(--gold);"></div>
+      The Content
+    </div>
+    <div class="nav-item" data-tab="paid">
+      <div class="nav-dot" style="background: var(--pink);"></div>
+      Paid Acquisition
+    </div>
+    <div class="nav-item" data-tab="call">
+      <div class="nav-dot" style="background: var(--green);"></div>
+      Call Enablement
+    </div>
+    <div class="nav-item" data-tab="cadence">
+      <div class="nav-dot" style="background: var(--purple);"></div>
+      Communication Cadence
+    </div>
+    <div class="nav-item" data-tab="pricing">
+      <div class="nav-dot" style="background: var(--cyan);"></div>
+      Pricing & Tiers
+    </div>
+    <div class="nav-item" data-tab="initiatives">
+      <div class="nav-dot" style="background: var(--orange);"></div>
+      Key Initiatives
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    Data as of April 8, 2026<br>
+    Built by Apex
+  </div>
+</div>
+
+<!-- ==================== MAIN ==================== -->
+<div class="main">
+
+<!-- ==================== OVERVIEW TAB ==================== -->
+<div class="tab-content active" id="tab-overview">
+  <!-- Scoreboard -->
+  <div style="padding: 60px 60px 40px; background: linear-gradient(135deg, #0d1117 0%, #1e1a0e 50%, #0d1117 100%); border-bottom: 1px solid var(--border); text-align: center; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(249,115,22,0.08) 0%, transparent 70%); pointer-events: none;"></div>
+    <div style="position: absolute; bottom: -40%; left: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(240,180,41,0.06) 0%, transparent 70%); pointer-events: none;"></div>
+
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 16px;">Business Mastery 2026 &middot; Ticket Sales</div>
+
+    <div style="font-size: 80px; font-weight: 900; letter-spacing: -2px; color: #ffffff; line-height: 1;">237</div>
+    <div style="font-size: 22px; font-weight: 300; color: var(--text-dim); margin-top: 4px;">of 1,208</div>
+
+    <div style="max-width: 700px; margin: 28px auto 0; position: relative;">
+      <div style="height: 14px; background: rgba(255,255,255,0.06); border-radius: 7px; overflow: hidden;">
+        <div style="width: 19.6%; height: 100%; border-radius: 7px; background: linear-gradient(90deg, var(--orange), var(--gold)); box-shadow: 0 0 20px rgba(249,115,22,0.3);"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; font-weight: 600;">
+        <span style="color: var(--orange);">19.6% sold</span>
+        <span style="color: var(--text-dim);">971 remaining</span>
+      </div>
+    </div>
+
+    <!-- 4 big stat cards -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 900px; margin: 36px auto 0;">
+      <div style="background: rgba(248,81,73,0.08); border: 1px solid rgba(248,81,73,0.2); border-radius: 12px; padding: 24px 16px;">
+        <div style="font-size: 36px; font-weight: 800; color: var(--red);">65%</div>
+        <div style="font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-top: 4px; opacity: 0.8;">Cash vs Outcome</div>
+      </div>
+      <div style="background: rgba(248,81,73,0.08); border: 1px solid rgba(248,81,73,0.2); border-radius: 12px; padding: 24px 16px;">
+        <div style="font-size: 36px; font-weight: 800; color: var(--red);">-47%</div>
+        <div style="font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-top: 4px; opacity: 0.8;">vs Last Year</div>
+      </div>
+      <div style="background: rgba(249,115,22,0.08); border: 1px solid rgba(249,115,22,0.2); border-radius: 12px; padding: 24px 16px;">
+        <div style="font-size: 36px; font-weight: 800; color: var(--orange);">126</div>
+        <div style="font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-top: 4px; opacity: 0.8;">Days to Event</div>
+      </div>
+      <div style="background: rgba(240,180,41,0.08); border: 1px solid rgba(240,180,41,0.2); border-radius: 12px; padding: 24px 16px;">
+        <div style="font-size: 36px; font-weight: 800; color: var(--gold);">$792K</div>
+        <div style="font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-top: 4px; opacity: 0.8;">Cash Gap</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Monthly Targets -->
+    <div class="section">
+      <div class="section-number">Monthly Targets</div>
+      <h2>2026 Ticket Sales by Month</h2>
+      <table class="asset-table">
+        <thead>
+          <tr><th>Month</th><th>Target</th><th>Actual</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>January</td><td>63</td><td style="color: var(--text);">TBD</td><td><span class="tag gold">Needs Data</span></td></tr>
+          <tr><td>February</td><td>78</td><td style="color: var(--text);">TBD</td><td><span class="tag gold">Needs Data</span></td></tr>
+          <tr><td>March</td><td>70</td><td style="color: var(--text);">TBD</td><td><span class="tag gold">Needs Data</span></td></tr>
+          <tr><td style="font-weight: 700;">April</td><td style="font-weight: 700;">128</td><td style="color: var(--text); font-weight: 700;">In Progress</td><td><span class="tag orange">Current</span></td></tr>
+          <tr><td>May</td><td>125</td><td>-</td><td></td></tr>
+          <tr><td>June</td><td>136</td><td>-</td><td></td></tr>
+          <tr><td style="font-weight: 700;">July</td><td style="font-weight: 700;">161</td><td>-</td><td><span class="tag red">Peak Month</span></td></tr>
+          <tr><td>August</td><td>74</td><td>-</td><td><span class="tag green">Event Month</span></td></tr>
+          <tr><td>September</td><td>79</td><td>-</td><td></td></tr>
+          <tr><td>October</td><td>98</td><td>-</td><td></td></tr>
+          <tr><td>November</td><td>91</td><td>-</td><td></td></tr>
+          <tr><td>December</td><td>105</td><td>-</td><td></td></tr>
+          <tr style="border-top: 2px solid var(--orange);"><td style="font-weight: 800;">Total</td><td style="font-weight: 800;">1,208</td><td style="font-weight: 800;">237 (YTD)</td><td><span class="tag red">AT RISK</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- The Conversion Math -->
+    <div class="section">
+      <div class="section-number">The Math</div>
+      <h2>Conversion Economics</h2>
+      <div class="card-grid four">
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 28px; font-weight: 800; color: var(--orange);">$10K+</div>
+          <div style="font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;">Ticket Price</div>
+        </div>
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 28px; font-weight: 800; color: var(--cyan);">18%</div>
+          <div style="font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;">Close Rate</div>
+        </div>
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 28px; font-weight: 800; color: var(--gold);">&le;$2,500</div>
+          <div style="font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;">Target CPA</div>
+        </div>
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 28px; font-weight: 800; color: var(--red);">~711</div>
+          <div style="font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;">Calls Needed / April</div>
+        </div>
+      </div>
+      <div class="principle-box" style="margin-top: 20px;">
+        <h4>The Constraint</h4>
+        <p>The bottleneck is <strong>booked calls</strong>. Not leads, not ad spend, not creative. At 18% close rate, the reps can close. The funnel leaks between "interested" and "on the phone." Everything in this command center is designed to fix that leak.</p>
+      </div>
+    </div>
+
+    <!-- Channel Mix -->
+    <div class="section">
+      <div class="section-number">Channel Mix</div>
+      <h2>Current vs Target</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-accent red"></div>
+          <h3>Current: 99% Paid</h3>
+          <p>Almost all BM tickets come from paid media. The database is barely being worked. If paid underperforms, there's no safety net. This is a single point of failure for a $12M+ revenue line.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent green"></div>
+          <h3>Target: 85% Paid / 15% Database</h3>
+          <p>Build database into a reliable channel. The 7 Forces content self-selects business owners. Engaged leads go to reps with context. Target: database contributes 10-15% of monthly ticket sales by Q4.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SALES FUNNEL TAB ==================== -->
+<div class="tab-content" id="tab-funnel">
+  <div class="hero">
+    <div class="hero-label">Sales Funnel</div>
+    <h1>How BM <span>Actually Sells</span></h1>
+    <div class="subtitle">Rep-sold, high-ticket. Marketing identifies and creates curiosity. The rep closes.</div>
+    <div class="hero-bar"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-number">The Operating Principle</div>
+      <h2>Right Time. Right Experience. Right Frequency.</h2>
+      <div class="quote">
+        <p>"We're not trying to get everyone. We're trying to find the people who had that experience within a couple days and see the message at the right time to move forward to schedule a call."</p>
+      </div>
+      <p style="margin-top: 16px;">Marketing does NOT pre-sell BM. Marketing holds up a mirror (self-identification), creates curiosity (one moment of "I have a gap I can't name"), and gets out of the rep's way. The rep builds conviction on the phone.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">The Funnel</div>
+      <h2>Ad &rarr; Self-ID &rarr; Application &rarr; Speed-to-Call &rarr; Rep Closes</h2>
+
+      <div style="margin-top: 20px;">
+        <div class="funnel-step">
+          <div class="funnel-num" style="background: rgba(249,115,22,0.15); color: var(--orange);">1</div>
+          <div>
+            <div style="font-weight: 700;">Ad / Content (Identification)</div>
+            <div style="font-size: 13px; color: var(--text-dim);">Pattern interrupt + self-identification. "Which force is your blind spot?" Makes them go "huh" — not "I'm sold."</div>
+          </div>
+          <div style="margin-left: auto; text-align: right;">
+            <div style="font-size: 11px; color: var(--text-dim);">OWNER</div>
+            <div style="font-weight: 600;">Marketing</div>
+          </div>
+        </div>
+
+        <div class="funnel-step">
+          <div class="funnel-num" style="background: rgba(0,229,255,0.15); color: var(--cyan);">2</div>
+          <div>
+            <div style="font-weight: 700;">Landing Page + Application</div>
+            <div style="font-size: 13px; color: var(--text-dim);">2-step form: contact info &rarr; business details. CTA frames the call as valuable: "20 minutes to identify your #1 blind spot." Not "Apply Now."</div>
+          </div>
+          <div style="margin-left: auto; text-align: right;">
+            <div style="font-size: 11px; color: var(--text-dim);">OWNER</div>
+            <div style="font-weight: 600;">Marketing</div>
+          </div>
+        </div>
+
+        <div class="funnel-step">
+          <div class="funnel-num" style="background: rgba(248,81,73,0.15); color: var(--red);">3</div>
+          <div>
+            <div style="font-weight: 700;">Speed-to-Call (THE BOTTLENECK)</div>
+            <div style="font-size: 13px; color: var(--text-dim);">The moment they apply, the window is open. Text + call + email within minutes, not hours. Every hour of delay = colder lead. This is where the funnel leaks.</div>
+          </div>
+          <div style="margin-left: auto; text-align: right;">
+            <div style="font-size: 11px; color: var(--text-dim);">OWNER</div>
+            <div style="font-weight: 600;">Sales Ops</div>
+          </div>
+        </div>
+
+        <div class="funnel-step">
+          <div class="funnel-num" style="background: rgba(63,185,80,0.15); color: var(--green);">4</div>
+          <div>
+            <div style="font-weight: 700;">Rep Conversation (20-Min Diagnostic)</div>
+            <div style="font-size: 13px; color: var(--text-dim);">Rep identifies their gap, bridges to BM as the place to install the full system. Rep builds conviction, handles objections, closes. This is where the selling happens.</div>
+          </div>
+          <div style="margin-left: auto; text-align: right;">
+            <div style="font-size: 11px; color: var(--text-dim);">OWNER</div>
+            <div style="font-weight: 600;">Brooks' Team</div>
+          </div>
+        </div>
+
+        <div class="funnel-step">
+          <div class="funnel-num" style="background: rgba(240,180,41,0.15); color: var(--gold);">5</div>
+          <div>
+            <div style="font-weight: 700;">Close &rarr; Ticket Sale</div>
+            <div style="font-size: 13px; color: var(--text-dim);">$10K+ commitment. Application model = selectivity signal. In-person Palm Beach or Virtual. Million Dollar Guarantee de-risks.</div>
+          </div>
+          <div style="margin-left: auto; text-align: right;">
+            <div style="font-size: 11px; color: var(--text-dim);">OWNER</div>
+            <div style="font-weight: 600;">Brooks' Team</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Marketing vs Sales Ownership</div>
+      <h2>Who Owns What</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-accent orange"></div>
+          <h3>Marketing Owns</h3>
+          <ul class="guardrail-list do">
+            <li>Self-identification content (7 Forces as mirror)</li>
+            <li>Curiosity — enough to book, not enough to decide alone</li>
+            <li>Low friction to application</li>
+            <li>Call framing ("identify your blind spot")</li>
+            <li>Lead context for reps (what they engaged with, when)</li>
+            <li>Belief Gap 1 only: "Is change possible for my business?"</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-accent green"></div>
+          <h3>Rep Owns</h3>
+          <ul class="guardrail-list do">
+            <li>Conviction — this is the right method</li>
+            <li>Personalization — it works for YOUR business</li>
+            <li>Price justification — $10K+ is worth it</li>
+            <li>Urgency — real, based on their situation</li>
+            <li>Exclusivity — "this is the only place to get this"</li>
+            <li>Belief Gaps 2-5: method, fit, price, timing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== THE CONTENT TAB ==================== -->
+<div class="tab-content" id="tab-content">
+  <div class="hero">
+    <div class="hero-label">The Content</div>
+    <h1>7 Forces as <span>Self-Identification</span></h1>
+    <div class="subtitle">The USP. Not education — a diagnostic mirror. One moment of "that's me."</div>
+    <div class="hero-bar"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-number">The Unique Mechanism</div>
+      <h2>The 7 Forces of Business Mastery</h2>
+      <p>Every competitor teaches business tactics. BM installs a complete diagnostic system. The 7 Forces is what makes BM a category of one — not "another business event" but the only place that shows you exactly which forces are leaking revenue.</p>
+
+      <div class="principle-box" style="margin-top: 20px;">
+        <h4>Content Job</h4>
+        <p>The 7 Forces content does NOT educate on all 7 forces. It creates <strong>one moment of recognition</strong> — "I'm strong in 2-3 of these and completely blind in the others." That gap they feel is what makes them book the call. Not because we convinced them. Because they want to know more.</p>
+      </div>
+
+      <div class="card-grid three" style="margin-top: 24px;">
+        <div class="card">
+          <div class="card-accent green"></div>
+          <div class="tag green">Do This</div>
+          <h3>Diagnostic Mirror</h3>
+          <p>"Which of the 7 forces is your blind spot?" Short, punchy. Let them self-diagnose. The gap creates the curiosity.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent red"></div>
+          <div class="tag red">Not This</div>
+          <h3>Curriculum Education</h3>
+          <p>"Here are all 7 forces explained in detail." Over-educates. Gives them enough to feel like they've learned it without attending.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent red"></div>
+          <div class="tag red">Not This</div>
+          <h3>Sales Pitch</h3>
+          <p>"BM teaches you all 7 forces — apply now!" Pre-sells before curiosity. The rep needs the conversation to happen.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">The 7 Forces</div>
+      <h2>The Framework</h2>
+      <table class="asset-table">
+        <thead>
+          <tr><th>#</th><th>Force</th><th>The Question It Raises</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Create Your Business Map</td><td>"Do you know which business you're actually running vs. the one you think you are?"</td></tr>
+          <tr><td>2</td><td>Strategic Innovation</td><td>"Are you innovating where it matters, or just where it's comfortable?"</td></tr>
+          <tr><td>3</td><td>World-Class Marketing</td><td>"Are you attracting the RIGHT people, or just more people?"</td></tr>
+          <tr><td>4</td><td>Sales Mastery Systems</td><td>"Can your business sell without you in the room?"</td></tr>
+          <tr><td>5</td><td>Financial & Legal Analysis</td><td>"Do you know the 3-4 numbers that predict whether you grow or stall next quarter?"</td></tr>
+          <tr><td>6</td><td>Optimization & Maximization</td><td>"What would a 2% improvement in the right area do to your revenue?"</td></tr>
+          <tr><td>7</td><td>Raving Fan Customers</td><td>"Are your best customers sending you business without being asked?"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Existing Assets</div>
+      <h2>What's Already Built</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-accent green"></div>
+          <div class="tag green">Live</div>
+          <h3>7 Forces Landing Page</h3>
+          <p>go.tonyrobbins.com/seven-forces — gated video series with lead capture. 4 principles highlighted, testimonials present. Currently NOT wired into paid funnel.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent gold"></div>
+          <div class="tag gold">In Review</div>
+          <h3>7 Forces Email Nurture (7 emails)</h3>
+          <p>Full brief complete since March 25. Waiting on Jesse/Brooks review. 7-email sequence: self-identification &rarr; curiosity &rarr; call. Designed for database play.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent cyan"></div>
+          <div class="tag cyan">Live</div>
+          <h3>Blog Post: 7 Forces</h3>
+          <p>tonyrobbins.com/blog — "Succeed Now and in Any Economy: The 7 Forces of Business Mastery." Public-facing content. Can be used in organic and retargeting.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent orange"></div>
+          <div class="tag orange">To Build</div>
+          <h3>Short-Form Self-ID Content</h3>
+          <p>"Which force is your blind spot?" — carousel, quiz, short video. The one piece of content that creates the "huh" moment. Needs to be built.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAID ACQUISITION TAB ==================== -->
+<div class="tab-content" id="tab-paid">
+  <div class="hero">
+    <div class="hero-label">Paid Acquisition</div>
+    <h1>Identification &rarr; Curiosity &rarr; <span>Book</span></h1>
+    <div class="subtitle">Not pre-selling. Creating self-identification, enough curiosity, and low friction to book the call.</div>
+    <div class="hero-bar"></div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="number orange">&le;$2,500</div>
+        <div class="label">Target CPA</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number cyan">$1,750</div>
+        <div class="label">Starting Cost Cap</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number gold">99%</div>
+        <div class="label">Current Channel Share</div>
+      </div>
+    </div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-number">Campaign Architecture</div>
+      <h2>Three Tiers</h2>
+
+      <div class="card-grid three" style="margin-top: 16px;">
+        <div class="card" style="border-top: 4px solid var(--orange);">
+          <div class="tag orange">Tier 1 — Cold</div>
+          <h3>Self-Identification</h3>
+          <p style="margin-bottom: 12px;">Pattern interrupt + diagnostic curiosity. Make them see a gap they can feel but can't name.</p>
+          <div style="font-size: 13px; font-weight: 600; margin-bottom: 8px;">Hooks:</div>
+          <ul style="list-style: none; padding: 0; font-size: 13px; color: var(--text-dim);">
+            <li style="padding: 4px 0;">"Most business owners are world-class at 2 things and blind in 5 others."</li>
+            <li style="padding: 4px 0;">"You're not behind because you're not working hard enough."</li>
+            <li style="padding: 4px 0;">"Which of the 7 forces is running your business into the ground?"</li>
+          </ul>
+          <div style="margin-top: 12px; font-size: 12px; color: var(--text-dim);">Formats: Tony video clip, static pattern interrupt, carousel diagnostic</div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--cyan);">
+          <div class="tag cyan">Tier 2 — Retarget Engaged</div>
+          <h3>The Right Moment</h3>
+          <p style="margin-bottom: 12px;">Show up when the moment hits. Right time, right experience. Not more information — presence.</p>
+          <div style="font-size: 13px; font-weight: 600; margin-bottom: 8px;">Hooks:</div>
+          <ul style="list-style: none; padding: 0; font-size: 13px; color: var(--text-dim);">
+            <li style="padding: 4px 0;">"Still thinking about which force is yours?"</li>
+            <li style="padding: 4px 0;">"20 minutes. One blind spot. Book the call."</li>
+            <li style="padding: 4px 0;">Testimonial: "The call changed how I saw my business."</li>
+          </ul>
+          <div style="margin-top: 12px; font-size: 12px; color: var(--text-dim);">Audience: 7 Forces video viewers, page visitors, email engagers</div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--gold);">
+          <div class="tag gold">Tier 3 — Non-Bookers</div>
+          <h3>Friction Reduction + Exclusivity</h3>
+          <p style="margin-bottom: 12px;">They applied but didn't book. Remove friction. Add exclusivity. Don't add more selling.</p>
+          <div style="font-size: 13px; font-weight: 600; margin-bottom: 8px;">Hooks:</div>
+          <ul style="list-style: none; padding: 0; font-size: 13px; color: var(--text-dim);">
+            <li style="padding: 4px 0;">"Your application is still open. The call is 20 minutes."</li>
+            <li style="padding: 4px 0;">"We only extend this to business owners who are serious about growth."</li>
+          </ul>
+          <div style="margin-top: 12px; font-size: 12px; color: var(--text-dim);">Audience: Applied but didn't book within 48 hours</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Current Ads Assessment</div>
+      <h2>What's Running Today</h2>
+      <div class="principle-box">
+        <h4>The Problem</h4>
+        <p>Current ads are <strong>generic business event marketing.</strong> "Grow exponentially," "thrive in any economy," "reclaim your life" — could be Strategic Coach, Vistage, or any business mastermind. No 7 Forces. No diagnostic hook. No self-identification mechanism. Leads apply out of curiosity, not because they felt a gap. That's why they don't book.</p>
+      </div>
+      <div class="card-grid" style="margin-top: 20px;">
+        <div class="card">
+          <div class="card-accent red"></div>
+          <h3>Landing Page Gap</h3>
+          <p>go.tonyrobbins.com/business-mastery — Strong credibility (Greenspan, Benioff, Blakely), good testimonials. But NO 7 Forces, no "what happens on the call," no expectation-setting. 8-field form with no value exchange. The page generates applications but not convictions to book.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent orange"></div>
+          <h3>What Needs to Change</h3>
+          <p>Add "what happens when you apply" section. Frame the call as 20-minute diagnostic. Add 7 Forces self-ID hook above the fold. Reduce the mystery between "Apply" and "someone calls you." Speed-to-call SLA visible to the applicant.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Competitive Landscape</div>
+      <h2>BM vs. The Market</h2>
+      <table class="asset-table">
+        <thead>
+          <tr><th>Competitor</th><th>Price</th><th>Model</th><th>BM's Advantage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Strategic Coach</td><td>$12.5K + $22K/yr</td><td>Quarterly workshops, ongoing</td><td>One-time 5-day immersion, not recurring commitment</td></tr>
+          <tr><td>Vistage</td><td>$12K+/yr</td><td>Monthly peer groups (12-16)</td><td>2,000+ in a room with Tony, not a small group</td></tr>
+          <tr><td>EO</td><td>$3.5K + dues</td><td>Peer forums (6-8)</td><td>Complete 7 Forces system, not peer advice</td></tr>
+          <tr><td>Cardone</td><td>Varies</td><td>Events + memberships</td><td>Strategy + systems, not hustle/grind mindset</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 12px;">BM's real differentiation: the only competitor that offers a <strong>complete diagnostic business system</strong> (7 Forces) + Tony's personal involvement + 2,000-person energy + concrete 5-day implementation. That positioning is completely absent from current ads.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CALL ENABLEMENT TAB ==================== -->
+<div class="tab-content" id="tab-call">
+  <div class="hero">
+    <div class="hero-label">Call Enablement</div>
+    <h1>The Call Is <span>The Offer</span></h1>
+    <div class="subtitle">Frame it as valuable. "20 minutes to identify your #1 blind spot." Not a sales call.</div>
+    <div class="hero-bar"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-number">Call Positioning</div>
+      <h2>What the Prospect Hears</h2>
+      <div class="quote">
+        <p>"Your business runs on 7 forces. Most owners are strong in 2-3 and blind in the rest. In 20 minutes, we'll identify your #1 blind spot and what it's costing you."</p>
+      </div>
+      <p style="margin-top: 16px;">The call gives them something even if they never buy. A diagnostic. An insight about their business. That's what makes someone actually pick up the phone — not "talk to our sales team about pricing."</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Speed-to-Call</div>
+      <h2>The Window Is Minutes, Not Days</h2>
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-value" style="color: var(--green);">&lt;5 min</div>
+          <div class="metric-label">Text After Apply</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" style="color: var(--cyan);">&lt;15 min</div>
+          <div class="metric-label">First Call Attempt</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" style="color: var(--gold);">&lt;1 hr</div>
+          <div class="metric-label">Email with Context</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value" style="color: var(--red);">48 hr</div>
+          <div class="metric-label">Lead Goes Cold</div>
+        </div>
+      </div>
+      <p style="margin-top: 16px;">Every hour between application and first contact is conversion left on the table. The moment they apply, they're feeling the gap. That feeling fades. Be there when it's fresh.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">What Reps Get From Marketing</div>
+      <h2>Lead Intelligence</h2>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-accent orange"></div>
+          <h3>From the Application</h3>
+          <ul style="list-style: none; padding: 0; font-size: 14px; color: var(--text-dim);">
+            <li style="padding: 4px 0;">Business owner: Yes/No</li>
+            <li style="padding: 4px 0;">Employee count</li>
+            <li style="padding: 4px 0;">Year founded</li>
+            <li style="padding: 4px 0;">Industry</li>
+            <li style="padding: 4px 0;">Last year revenue</li>
+            <li style="padding: 4px 0;">Projected revenue</li>
+            <li style="padding: 4px 0;">Role/title</li>
+            <li style="padding: 4px 0;">Company name</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-accent cyan"></div>
+          <h3>From Marketing (To Build)</h3>
+          <ul style="list-style: none; padding: 0; font-size: 14px; color: var(--text-dim);">
+            <li style="padding: 4px 0;">Which ad/content brought them in</li>
+            <li style="padding: 4px 0;">Which 7 Forces content they engaged with</li>
+            <li style="padding: 4px 0;">Email opens/clicks</li>
+            <li style="padding: 4px 0;">Time from first touch to application</li>
+            <li style="padding: 4px 0;">Source: paid vs database vs referral</li>
+          </ul>
+          <p style="margin-top: 8px; font-size: 13px; color: var(--orange);">This intelligence doesn't exist yet. Building it is a key initiative.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Exclusivity Principle</div>
+      <h2>Why They Commit to the Call</h2>
+      <div class="quote">
+        <p>"It's very hard to tie someone down to have them make a decision over the phone if there's not exclusivity in that offering."</p>
+      </div>
+      <p style="margin-top: 16px;">The call must feel like the <strong>only place</strong> to get this conversation. Not another option in the Tony Robbins catalog. The 7 Forces diagnostic, the 20-minute blind spot identification, the direct connection to BM — this combination doesn't exist anywhere else. Say what this IS. Never compare to other internal products.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== COMMUNICATION CADENCE TAB ==================== -->
+<div class="tab-content" id="tab-cadence">
+  <div class="hero" style="background: linear-gradient(135deg, #0d1117 0%, #1e1a0e 50%, #0d1117 100%);">
+    <div class="hero-label">Communication Cadence</div>
+    <h1>Behavioral Triggers, <span>Not Blasts</span></h1>
+    <div class="subtitle">Triggered by behavior and timing. Not a calendar. Right message at the right moment.</div>
+    <div class="hero-bar"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-number">Post-Application Sequence</div>
+      <h2>Speed Sequence (Immediate)</h2>
+      <table class="asset-table">
+        <thead>
+          <tr><th>Timing</th><th>Channel</th><th>Message</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>&lt;5 min</td><td>SMS</td><td>"Hey [Name], this is [Rep] from the Tony Robbins BM team. Got your application. When's a good time for a quick 20-min call?"</td><td>Speed. Be there while the gap is fresh.</td></tr>
+          <tr><td>&lt;15 min</td><td>Phone</td><td>First call attempt</td><td>Catch them in the moment</td></tr>
+          <tr><td>&lt;1 hr</td><td>Email</td><td>Personal from rep. "Saw your application. I work with business owners like you. Here's what the call looks like."</td><td>Set expectation for the call as value</td></tr>
+          <tr><td>24 hr</td><td>Phone</td><td>Second call attempt</td><td>Persistence without pressure</td></tr>
+          <tr><td>48 hr</td><td>Email</td><td>"Your application is still open. The 20-minute diagnostic is free and there's no obligation."</td><td>Friction reduction</td></tr>
+          <tr><td>72 hr</td><td>SMS</td><td>Final nudge</td><td>Last window before cold</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Database Play</div>
+      <h2>7 Forces Self-Identification (Broad Database)</h2>
+      <p>Send to the broad Tony Robbins database. The 7 Forces content self-selects business owners through engagement. Anyone who watches 3+ videos or clicks 3+ emails = hand to reps with engagement context.</p>
+      <div class="principle-box" style="margin-top: 16px;">
+        <h4>Status</h4>
+        <p>Full 7-email brief complete since March 25. <strong>Waiting on Jesse/Brooks review.</strong> This is the single biggest untapped channel — warm audience, higher trust baseline, lower CPA than paid. The brief has been ready for 2 weeks.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Non-Booker Re-Engagement</div>
+      <h2>Applied But Didn't Book (Behavioral)</h2>
+      <table class="asset-table">
+        <thead>
+          <tr><th>Trigger</th><th>Timing</th><th>Message</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Applied, no call booked</td><td>Day 5</td><td>"Quick question — what held you back from booking the call?"</td></tr>
+          <tr><td>Still no book</td><td>Day 10</td><td>7 Forces content piece — re-engage with value, not another ask</td></tr>
+          <tr><td>Still no book</td><td>Day 21</td><td>"We're holding your spot. 20 minutes. No obligation." + testimonial from someone who almost didn't call</td></tr>
+          <tr><td>Opens email but doesn't book</td><td>Within 2 hrs</td><td>SMS: "Saw you just opened our note. Still interested in the call?"</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PRICING TAB ==================== -->
+<div class="tab-content" id="tab-pricing">
+  <div class="hero">
+    <div class="hero-label">Pricing & Tiers</div>
+    <h1>Business <span>Mastery</span></h1>
+    <div class="subtitle">August 12-16, 2026 &middot; Palm Beach, FL &middot; In-Person & Virtual</div>
+    <div class="hero-bar"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-number">Ticket Structure</div>
+      <h2>Pricing</h2>
+      <table class="asset-table">
+        <thead>
+          <tr><th>Tier</th><th>Format</th><th>Price</th><th>Includes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="font-weight: 700;">In-Person</td><td>Palm Beach, FL</td><td>Application-based (revealed on call)</td><td>5-day immersion + 12 months ongoing support</td></tr>
+          <tr><td style="font-weight: 700;">Virtual</td><td>Live stream</td><td>$10,995 (marketed as $20,995 value)</td><td>5-day virtual + 6 coaching sessions + 6 training sessions + Time of Your Life + community</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Guarantee</div>
+      <h2>Million Dollar Guarantee</h2>
+      <p>Full refund after day one if not satisfied. This is a strong de-risker for a $10K+ decision — the rep should lead with this when price comes up. "Try it for a day. If it's not what you expected, full refund."</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Speaker Lineup</div>
+      <h2>Who's in the Room</h2>
+      <div class="card-grid four">
+        <div class="card" style="text-align: center; padding: 20px;">
+          <h3 style="font-size: 14px;">Tony Robbins</h3>
+          <p style="font-size: 12px;">Host & Lead</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 20px;">
+          <h3 style="font-size: 14px;">Jay Abraham</h3>
+          <p style="font-size: 12px;">$21.7B in results</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 20px;">
+          <h3 style="font-size: 14px;">Keith Cunningham</h3>
+          <p style="font-size: 12px;">9-figure exits</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 20px;">
+          <h3 style="font-size: 14px;">Sara Blakely</h3>
+          <p style="font-size: 12px;">SPANX founder</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 20px;">
+          <h3 style="font-size: 14px;">Dean Graziosi</h3>
+          <p style="font-size: 12px;">Mastermind.com</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 20px;">
+          <h3 style="font-size: 14px;">Dan Martell</h3>
+          <p style="font-size: 12px;">Buy Back Your Time</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 20px;">
+          <h3 style="font-size: 14px;">Jamie Kern Lima</h3>
+          <p style="font-size: 12px;">IT Cosmetics / L'Oreal</p>
+        </div>
+        <div class="card" style="text-align: center; padding: 20px;">
+          <h3 style="font-size: 14px;">Don Miller</h3>
+          <p style="font-size: 12px;">StoryBrand</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== KEY INITIATIVES TAB ==================== -->
+<div class="tab-content" id="tab-initiatives">
+  <div class="hero">
+    <div class="hero-label">Key Initiatives</div>
+    <h1>Strategic <span>Priorities</span></h1>
+    <div class="subtitle">What needs to happen to turn BMR from AT RISK to ON TRACK.</div>
+    <div class="hero-bar"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-number">Priority 1</div>
+      <h2>Beth Pikulski Knowledge Extraction</h2>
+      <div class="card">
+        <div class="card-accent green"></div>
+        <div class="tag green">In Progress</div>
+        <p><strong>What:</strong> 12-week engagement. Beth brings historical BM marketing knowledge, assets, SOPs, campaign insights from when BM was performing at peak. Phase 1 (Weeks 1-3): Discovery & extraction of all existing BM materials.</p>
+        <p style="margin-top: 8px;"><strong>Why it matters:</strong> We're building Apex for BM. Beth has what worked before. This is the research input that makes everything else sharper.</p>
+        <p style="margin-top: 8px;"><strong>Timeline:</strong> April - June 2026, 4-5 hrs/week, $250/hr</p>
+        <p style="margin-top: 8px;"><strong>Owner:</strong> Jesse + Brooks + Beth</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Priority 2</div>
+      <h2>7 Forces Brief &rarr; Approved &rarr; Live</h2>
+      <div class="card">
+        <div class="card-accent red"></div>
+        <div class="tag red">Blocked Since March 25</div>
+        <p><strong>What:</strong> 7-email database nurture sequence. Self-identifies business owners, builds curiosity through 7 Forces content, hands engaged leads to Brooks' team. The brief is complete.</p>
+        <p style="margin-top: 8px;"><strong>Why it matters:</strong> This is the unlock for the database channel. 99% paid is a single point of failure. Every ticket from database = one less from paid at lower CPA.</p>
+        <p style="margin-top: 8px;"><strong>Blocker:</strong> Jesse and Brooks review. Has been waiting 2 weeks.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Priority 3</div>
+      <h2>Landing Page: Add Call Framing</h2>
+      <div class="card">
+        <div class="card-accent orange"></div>
+        <div class="tag orange">To Do</div>
+        <p><strong>What:</strong> Add "what happens when you apply" section to go.tonyrobbins.com/business-mastery. Frame the call as a 20-minute diagnostic, not a sales call. Add 7 Forces hook above the fold. Set expectation: "You'll hear from us within 24 hours."</p>
+        <p style="margin-top: 8px;"><strong>Why it matters:</strong> Current page has strong credibility but zero expectation-setting. 8-field form with no value exchange. People apply out of curiosity, then don't book because they don't know what the call is.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Priority 4</div>
+      <h2>Wire 7 Forces Content into Paid Funnel</h2>
+      <div class="card">
+        <div class="card-accent cyan"></div>
+        <div class="tag cyan">To Do</div>
+        <p><strong>What:</strong> Build Tier 1 ad set: self-identification creative using 7 Forces diagnostic hook. Test 4 ad variants. Drive to 7 Forces landing page (go.tonyrobbins.com/seven-forces) as pre-qualification step before application.</p>
+        <p style="margin-top: 8px;"><strong>Why it matters:</strong> Current ads are generic. No differentiation from Vistage/EO/Strategic Coach. 7 Forces is the USP but it's completely absent from paid.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Priority 5</div>
+      <h2>Speed-to-Call SLA</h2>
+      <div class="card">
+        <div class="card-accent gold"></div>
+        <div class="tag gold">To Do</div>
+        <p><strong>What:</strong> Establish and measure: text &lt;5 min, first call &lt;15 min, email &lt;1 hr after application. Track time-to-first-contact and conversion rate by speed bracket.</p>
+        <p style="margin-top: 8px;"><strong>Why it matters:</strong> The bottleneck is booked calls. If the gap between apply and contact is hours or days, we're losing them in the moment they were most ready.</p>
+        <p style="margin-top: 8px;"><strong>Owner:</strong> Brooks / Sales Ops</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Priority 6</div>
+      <h2>Short-Form Self-ID Content</h2>
+      <div class="card">
+        <div class="card-accent purple"></div>
+        <div class="tag purple">To Build</div>
+        <p><strong>What:</strong> "Which of the 7 forces is your blind spot?" — carousel, quiz, short Tony video. The one piece of content designed to create the "huh" moment. Not education. Just enough to make them curious.</p>
+        <p style="margin-top: 8px;"><strong>Why it matters:</strong> This is the top-of-funnel creative that feeds everything else. Without it, paid continues running generic angles that produce generic curiosity.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div> <!-- end .main -->
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  document.querySelector('[data-tab="' + tabId + '"]').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => switchTab(item.dataset.tab));
+});
+</script>
+
+</body>
+</html>
