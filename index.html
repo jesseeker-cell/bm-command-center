@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BM Flight Plan — Business Mastery November 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --card-hover: #1c2333;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-dim: #b1bac4;
+    --gold: #f0b429;
+    --green: #3fb950;
+    --red: #ff4d5e;
+    --cyan: #00e5ff;
+    --blue: #4a90d9;
+    --purple: #a371f7;
+    --orange: #f97316;
+    --pink: #ff3b7f;
+    /* Quarter colors — used across Monthly + Initiatives tabs */
+    --q1: #4a90d9;   /* blue — past quarter */
+    --q2: #f0b429;   /* gold — current quarter */
+    --q3: #a371f7;   /* purple — next quarter */
+    --q4: #f97316;   /* orange — event quarter */
+    --sidebar-w: 260px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ============ SIDEBAR ============ */
+  .sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: #0a0d12;
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar-brand {
+    padding: 28px 20px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-brand .logo-text {
+    font-size: 22px; font-weight: 900; letter-spacing: -0.5px;
+  }
+  .sidebar-brand .logo-text span { color: var(--gold); }
+  .sidebar-brand .event-info {
+    font-size: 12px; color: var(--text-dim); margin-top: 4px;
+  }
+
+  /* Progress bar */
+  .campaign-progress {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .progress-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px;
+  }
+  .progress-bar-track {
+    height: 8px; background: var(--card); border-radius: 4px;
+    overflow: hidden; margin-bottom: 6px;
+  }
+  .progress-bar-fill {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    transition: width 0.5s ease;
+  }
+  .progress-numbers {
+    display: flex; justify-content: space-between; font-size: 12px;
+  }
+  .progress-numbers .sold { color: var(--gold); font-weight: 700; }
+  .progress-numbers .goal { color: var(--text-dim); }
+  .progress-status {
+    font-size: 11px; color: var(--red); margin-top: 4px; font-weight: 600;
+  }
+
+  /* Nav */
+  .sidebar-nav { padding: 12px 0; flex: 1; }
+  .nav-section-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--text-dim);
+    padding: 16px 20px 6px;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 20px; cursor: pointer; font-size: 13px;
+    font-weight: 500; color: var(--text-dim);
+    transition: all 0.15s; border-left: 3px solid transparent;
+  }
+  .nav-item:hover {
+    background: rgba(255,255,255,0.03); color: var(--text);
+  }
+  .nav-item.active {
+    color: var(--text); background: rgba(255,255,255,0.05);
+    border-left-color: var(--gold);
+  }
+  .nav-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .nav-badge {
+    margin-left: auto; font-size: 9px; font-weight: 700;
+    padding: 2px 6px; border-radius: 3px;
+    background: rgba(240,180,41,0.15); color: var(--gold);
+  }
+  .nav-badge.live { background: rgba(63,185,80,0.15); color: var(--green); }
+  .nav-badge.risk { background: rgba(255,77,94,0.15); color: var(--red); }
+  .nav-badge.pending { background: rgba(240,180,41,0.15); color: var(--gold); }
+
+  /* Sidebar footer */
+  .sidebar-footer {
+    padding: 16px 20px; border-top: 1px solid var(--border);
+    font-size: 11px; color: var(--text-dim);
+  }
+
+  /* ============ MAIN ============ */
+  .main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Hero */
+  .hero {
+    padding: 60px 60px 50px;
+    background: linear-gradient(135deg, #0d1117 0%, #1e1a0e 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(240,180,41,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 12px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 48px; font-weight: 900; line-height: 1.1; margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero .subtitle {
+    font-size: 20px; font-weight: 300; color: var(--text-dim); margin-bottom: 32px;
+  }
+  .hero-bar {
+    height: 3px; width: 120px;
+    background: linear-gradient(90deg, var(--gold), var(--green));
+    margin-bottom: 32px;
+  }
+  .hero-stats { display: flex; gap: 40px; flex-wrap: wrap; }
+  .hero-stat .number { font-size: 36px; font-weight: 800; color: var(--text); }
+  .hero-stat .number.gold { color: var(--gold); }
+  .hero-stat .number.green { color: var(--green); }
+  .hero-stat .number.red { color: var(--red); }
+  .hero-stat .number.blue { color: var(--blue); }
+  .hero-stat .number.purple { color: var(--purple); }
+  .hero-stat .number.orange { color: var(--orange); }
+  .hero-stat .number.cyan { color: var(--cyan); }
+  .hero-stat .label {
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--text-dim); margin-top: 4px;
+  }
+
+  /* Content */
+  .content { max-width: 1280px; margin: 0 auto; padding: 50px 60px; }
+
+  /* Sections */
+  .section { margin-bottom: 56px; }
+  .section-number {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+  }
+  .section h2 { font-size: 30px; font-weight: 800; margin-bottom: 20px; }
+  .section p, .section li {
+    color: #c9d1d9; font-size: 16px; line-height: 1.7;
+  }
+  .section p strong, .section li strong { color: var(--text); }
+  .section h3 { font-size: 19px; font-weight: 700; margin: 18px 0 10px; }
+
+  /* Cards */
+  .card-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 16px; margin-top: 20px;
+  }
+  .card-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .card-grid.four { grid-template-columns: repeat(4, 1fr); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 28px; transition: background 0.2s;
+  }
+  .card:hover { background: var(--card-hover); }
+  .card.full { grid-column: 1 / -1; }
+  .card-accent {
+    height: 3px; border-radius: 2px; margin-bottom: 14px; width: 40px;
+  }
+  .card-accent.gold { background: var(--gold); }
+  .card-accent.green { background: var(--green); }
+  .card-accent.red { background: var(--red); }
+  .card-accent.blue { background: var(--blue); }
+  .card-accent.purple { background: var(--purple); }
+  .card-accent.orange { background: var(--orange); }
+  .card-accent.cyan { background: var(--cyan); }
+  .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+  .card p { color: #c9d1d9; font-size: 15px; line-height: 1.7; }
+  .card .tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 4px; margin-bottom: 10px;
+  }
+
+  /* Tag colors */
+  .tag { display: inline-block; font-size: 11px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 4px; }
+  .tag.gold { background: rgba(240,180,41,0.15); color: var(--gold); }
+  .tag.green { background: rgba(63,185,80,0.15); color: var(--green); }
+  .tag.red { background: rgba(255,77,94,0.15); color: var(--red); }
+  .tag.blue { background: rgba(74,144,217,0.15); color: var(--blue); }
+  .tag.purple { background: rgba(163,113,247,0.15); color: var(--purple); }
+  .tag.orange { background: rgba(249,115,22,0.15); color: var(--orange); }
+  .tag.cyan { background: rgba(0,229,255,0.15); color: var(--cyan); }
+  .tag.dim { background: rgba(139,148,158,0.15); color: var(--text-dim); }
+
+  /* Quarter tag */
+  .q-tag {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    padding: 2px 7px; border-radius: 3px; letter-spacing: 1px;
+  }
+  .q1 { background: rgba(74,144,217,0.18); color: var(--q1); }
+  .q2 { background: rgba(240,180,41,0.18); color: var(--q2); }
+  .q3 { background: rgba(163,113,247,0.18); color: var(--q3); }
+  .q4 { background: rgba(249,115,22,0.18); color: var(--q4); }
+
+  /* Owner pill */
+  .owner-pill {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    padding: 2px 8px; border-radius: 10px; letter-spacing: 0.5px;
+    background: rgba(230,237,243,0.08); color: var(--text);
+    border: 1px solid rgba(230,237,243,0.15);
+  }
+  .owner-pill.apex { background: rgba(240,180,41,0.12); color: var(--gold); border-color: rgba(240,180,41,0.3); }
+  .owner-pill.jesse { background: rgba(0,229,255,0.12); color: var(--cyan); border-color: rgba(0,229,255,0.3); }
+  .owner-pill.brooks { background: rgba(74,144,217,0.12); color: var(--blue); border-color: rgba(74,144,217,0.3); }
+  .owner-pill.tbd { background: rgba(139,148,158,0.12); color: var(--text-dim); border-color: rgba(139,148,158,0.3); border-style: dashed; }
+
+  /* Status flag — for initiatives */
+  .status-flag {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    padding: 3px 8px; border-radius: 3px; letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .status-flag.researching { background: rgba(139,148,158,0.15); color: var(--text-dim); }
+  .status-flag.pitched { background: rgba(163,113,247,0.15); color: var(--purple); }
+  .status-flag.approved { background: rgba(0,229,255,0.15); color: var(--cyan); }
+  .status-flag.inflight { background: rgba(63,185,80,0.15); color: var(--green); }
+  .status-flag.killed { background: rgba(255,77,94,0.15); color: var(--red); }
+
+  /* Pending / TBD badge */
+  .pending-badge {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    padding: 3px 8px; border-radius: 3px; letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(240,180,41,0.12); color: var(--gold);
+    border: 1px dashed rgba(240,180,41,0.5);
+  }
+
+  /* Tables */
+  .id-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  .id-table td {
+    padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 14px;
+  }
+  .id-table td:first-child {
+    font-weight: 600; color: var(--text); width: 220px;
+  }
+  .id-table td:last-child { color: var(--text-dim); }
+
+  .asset-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+  .asset-table th {
+    text-align: left; padding: 10px 14px; font-weight: 600;
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--text-dim); border-bottom: 2px solid var(--border);
+  }
+  .asset-table td {
+    padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text-dim);
+  }
+  .asset-table td:first-child { color: var(--text); font-weight: 500; }
+  .asset-table tr:hover td { background: var(--card-hover); }
+
+  /* Monthly ticket table (horizontal with target vs actual) */
+  .month-grid {
+    display: grid; grid-template-columns: repeat(12, 1fr);
+    gap: 4px; margin-top: 16px;
+  }
+  .month-cell {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px 6px; text-align: center;
+  }
+  .month-cell.current {
+    border-color: var(--gold); box-shadow: 0 0 0 1px rgba(240,180,41,0.3);
+  }
+  .month-cell .m-label {
+    font-size: 10px; font-weight: 700; color: var(--text-dim);
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .month-cell .m-goal {
+    font-size: 22px; font-weight: 800; color: var(--text); margin-top: 2px;
+  }
+  .month-cell .m-actual {
+    font-size: 10px; color: var(--text-dim); margin-top: 2px;
+  }
+  .month-cell .m-q {
+    font-size: 8px; font-weight: 700; letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* Gantt grid — for Tab 4 Monthly Flight Plan */
+  .gantt-wrap { overflow-x: auto; margin-top: 16px; }
+  .gantt {
+    width: 100%; min-width: 1100px;
+    border-collapse: separate; border-spacing: 0;
+    font-size: 12px;
+  }
+  .gantt th, .gantt td {
+    border: 1px solid var(--border); padding: 6px 4px;
+    text-align: center; vertical-align: middle;
+  }
+  .gantt th {
+    background: #0a0d12; font-weight: 700; font-size: 11px;
+    letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim);
+  }
+  .gantt th.row-label, .gantt td.row-label {
+    background: #0a0d12; text-align: left; padding: 10px 14px;
+    font-weight: 600; color: var(--text); width: 200px;
+    text-transform: none; letter-spacing: 0; font-size: 13px;
+  }
+  .gantt td.cell { height: 42px; position: relative; }
+  .cell-bar {
+    display: block; border-radius: 3px; padding: 4px 6px;
+    font-size: 10px; font-weight: 600; color: #0a0d12;
+    line-height: 1.25; text-align: left;
+  }
+  .cell-bar.q1 { background: var(--q1); }
+  .cell-bar.q2 { background: var(--q2); }
+  .cell-bar.q3 { background: var(--q3); }
+  .cell-bar.q4 { background: var(--q4); }
+  .cell-bar.dim { background: rgba(230,237,243,0.12); color: var(--text); }
+  .cell-bar.pending {
+    background: rgba(240,180,41,0.12); color: var(--gold);
+    border: 1px dashed rgba(240,180,41,0.4);
+  }
+  .gantt-row-group {
+    background: rgba(240,180,41,0.04); font-weight: 700;
+    color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase;
+    font-size: 11px;
+  }
+
+  /* Funnel (Tab 5) */
+  .funnel {
+    display: flex; align-items: center; gap: 12px; margin-top: 24px; flex-wrap: wrap;
+  }
+  .funnel-stage {
+    flex: 1; min-width: 180px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; text-align: center;
+    position: relative;
+  }
+  .funnel-stage.leak {
+    border-color: var(--red); box-shadow: 0 0 0 1px rgba(255,77,94,0.2);
+  }
+  .funnel-stage .stage-name {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px;
+  }
+  .funnel-stage .stage-num {
+    font-size: 28px; font-weight: 800; color: var(--text);
+  }
+  .funnel-stage .stage-num.tbd { color: var(--gold); font-size: 20px; }
+  .funnel-arrow {
+    color: var(--text-dim); font-size: 22px; flex-shrink: 0;
+  }
+
+  /* Channel row (Tab 6) */
+  .channel-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .channel-name { min-width: 90px; font-size: 14px; font-weight: 700; }
+  .channel-bar-track {
+    flex: 1; height: 10px; background: var(--card);
+    border-radius: 5px; overflow: hidden;
+  }
+  .channel-bar-fill {
+    height: 100%; border-radius: 5px; transition: width 0.5s;
+  }
+  .channel-pct {
+    min-width: 50px; text-align: right; font-size: 14px; font-weight: 700;
+  }
+  .channel-detail {
+    min-width: 160px; text-align: right; font-size: 12px; color: var(--text-dim);
+  }
+
+  /* Principle / Call-out box */
+  .principle-box {
+    background: linear-gradient(135deg, rgba(240,180,41,0.05) 0%, rgba(63,185,80,0.05) 100%);
+    border: 1px solid rgba(240,180,41,0.2);
+    border-radius: 12px; padding: 24px; margin-top: 20px;
+  }
+  .principle-box h4 {
+    font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 8px;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+  .principle-box p {
+    color: var(--text); font-size: 15px; line-height: 1.7;
+  }
+  .principle-box.risk {
+    background: linear-gradient(135deg, rgba(255,77,94,0.06) 0%, rgba(240,180,41,0.04) 100%);
+    border-color: rgba(255,77,94,0.25);
+  }
+  .principle-box.risk h4 { color: var(--red); }
+
+  /* Quote */
+  .quote {
+    border-left: 3px solid var(--gold);
+    padding: 18px 24px; margin: 20px 0;
+    background: rgba(240,180,41,0.04); border-radius: 0 8px 8px 0;
+  }
+  .quote p {
+    font-size: 17px; font-weight: 500; font-style: italic;
+    color: var(--text); line-height: 1.6;
+  }
+  .quote .attrib {
+    font-size: 12px; color: var(--text-dim); margin-top: 8px;
+    font-style: normal; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Placeholder */
+  .placeholder-box {
+    background: rgba(139,148,158,0.04);
+    border: 1px dashed var(--border);
+    border-radius: 12px; padding: 32px; margin-top: 16px;
+  }
+  .placeholder-box .placeholder-label {
+    font-size: 11px; font-weight: 700; color: var(--gold);
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .placeholder-box p { color: var(--text); font-size: 14px; margin-bottom: 8px; }
+  .placeholder-box p.dim { color: var(--text-dim); font-size: 13px; }
+
+  /* Scoreboard cards (top of Overview) */
+  .scoreboard {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 14px; max-width: 1000px; margin: 28px auto 0;
+  }
+  .score-card {
+    background: rgba(240,180,41,0.06);
+    border: 1px solid rgba(240,180,41,0.2);
+    border-radius: 12px; padding: 20px 16px; text-align: left;
+    position: relative;
+  }
+  .score-card.risk {
+    background: rgba(255,77,94,0.06);
+    border-color: rgba(255,77,94,0.25);
+  }
+  .score-card.good {
+    background: rgba(63,185,80,0.06);
+    border-color: rgba(63,185,80,0.25);
+  }
+  .score-card.pending {
+    background: rgba(139,148,158,0.05);
+    border-color: rgba(240,180,41,0.3);
+    border-style: dashed;
+  }
+  .score-card .sc-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px;
+  }
+  .score-card .sc-num {
+    font-size: 28px; font-weight: 800; color: var(--text);
+  }
+  .score-card .sc-sub {
+    font-size: 11px; color: var(--text-dim); margin-top: 4px;
+  }
+  .score-card .sc-badge {
+    position: absolute; top: 12px; right: 12px;
+    font-size: 9px; font-weight: 700; letter-spacing: 1px;
+    padding: 2px 7px; border-radius: 3px; text-transform: uppercase;
+  }
+  .score-card.risk .sc-num { color: var(--red); }
+  .score-card.risk .sc-badge { background: var(--red); color: #fff; }
+  .score-card.good .sc-num { color: var(--green); }
+  .score-card.good .sc-badge { background: var(--green); color: #0a0d12; }
+  .score-card.pending .sc-num { color: var(--gold); font-size: 20px; }
+  .score-card.pending .sc-badge { background: var(--gold); color: #0a0d12; }
+
+  /* Open questions panel */
+  .oq-panel {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px; margin-top: 20px;
+  }
+  .oq-panel h4 {
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+  }
+  .oq-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .oq-item:last-child { border-bottom: none; }
+  .oq-num {
+    min-width: 24px; height: 24px; border-radius: 50%;
+    background: rgba(240,180,41,0.15); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; flex-shrink: 0;
+  }
+  .oq-q { flex: 1; color: var(--text); }
+  .oq-resolver {
+    font-size: 11px; color: var(--text-dim);
+    letter-spacing: 0.5px; margin-top: 2px;
+  }
+
+  /* Levers */
+  .lever-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 14px; margin-top: 18px;
+  }
+  .lever {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px; position: relative;
+  }
+  .lever::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 40px; height: 3px; background: var(--gold);
+    border-radius: 2px;
+  }
+  .lever .lever-num {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
+    margin-top: 6px;
+  }
+  .lever h4 {
+    font-size: 15px; font-weight: 700; margin-bottom: 6px;
+  }
+  .lever p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+  /* Arc diagram */
+  .arc-row {
+    display: flex; align-items: stretch; gap: 4px; margin-top: 16px;
+  }
+  .arc-phase {
+    flex: 1; background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px 12px; position: relative;
+  }
+  .arc-phase.pre { border-color: rgba(74,144,217,0.3); }
+  .arc-phase.event { border-color: rgba(240,180,41,0.5); background: rgba(240,180,41,0.06); }
+  .arc-phase.post { border-color: rgba(163,113,247,0.3); }
+  .arc-phase .arc-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .arc-phase.pre .arc-label { color: var(--blue); }
+  .arc-phase.event .arc-label { color: var(--gold); }
+  .arc-phase.post .arc-label { color: var(--purple); }
+  .arc-phase h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .arc-phase p { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+  /* Footer */
+  .footer {
+    padding: 40px 60px; border-top: 1px solid var(--border);
+    text-align: center; color: var(--text-dim); font-size: 13px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .card-grid.four { grid-template-columns: repeat(2, 1fr); }
+    .card-grid.three { grid-template-columns: repeat(2, 1fr); }
+    .scoreboard { grid-template-columns: repeat(2, 1fr); }
+    .lever-grid { grid-template-columns: repeat(2, 1fr); }
+    .month-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+  @media (max-width: 800px) {
+    .sidebar { width: 200px; min-width: 200px; }
+    .main { margin-left: 200px; }
+    .hero { padding: 40px 30px; }
+    .content { padding: 30px; }
+    .hero h1 { font-size: 32px; }
+    .card-grid, .card-grid.three, .card-grid.four { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SIDEBAR ============ -->
+<div class="sidebar">
+  <div class="sidebar-brand">
+    <div class="logo-text">BM <span>Flight Plan</span></div>
+    <div class="event-info">Business Mastery November 2026 &middot; Evergreen Engine</div>
+  </div>
+
+  <div class="campaign-progress">
+    <div class="progress-label">2026 YTD Ticket Pace</div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" style="width: 19.6%;"></div>
+    </div>
+    <div class="progress-numbers">
+      <span class="sold">237 tickets</span>
+      <span class="goal">of 1,208</span>
+    </div>
+    <div style="font-size: 11px; color: var(--text-dim); margin-top: 4px;">19.6% &middot; $1.49M of $2.28M prorated</div>
+    <div class="progress-status">65% of plan &middot; AT RISK</div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Flight Plan</div>
+    <div class="nav-item active" data-tab="overview">
+      <div class="nav-dot" style="background: var(--gold);"></div>
+      01 &middot; Overview + North Star
+      <span class="nav-badge risk">RISK</span>
+    </div>
+    <div class="nav-item" data-tab="annual">
+      <div class="nav-dot" style="background: var(--text);"></div>
+      02 &middot; Annual Shape
+    </div>
+    <div class="nav-item" data-tab="initiatives">
+      <div class="nav-dot" style="background: var(--q2);"></div>
+      03 &middot; Initiatives by Quarter
+    </div>
+    <div class="nav-item" data-tab="monthly">
+      <div class="nav-dot" style="background: var(--green);"></div>
+      04 &middot; Monthly Flight Plan
+    </div>
+
+    <div class="nav-section-label">Operating Layers</div>
+    <div class="nav-item" data-tab="leak">
+      <div class="nav-dot" style="background: var(--red);"></div>
+      05 &middot; Call Enablement
+      <span class="nav-badge pending">TBD</span>
+    </div>
+    <div class="nav-item" data-tab="channel-mix">
+      <div class="nav-dot" style="background: var(--blue);"></div>
+      06 &middot; Channel Mix
+    </div>
+    <div class="nav-item" data-tab="database">
+      <div class="nav-dot" style="background: var(--purple);"></div>
+      07 &middot; Database Reactivation
+    </div>
+    <div class="nav-item" data-tab="retention">
+      <div class="nav-dot" style="background: var(--cyan);"></div>
+      08 &middot; Retention &amp; Integration
+    </div>
+    <div class="nav-item" data-tab="messaging">
+      <div class="nav-dot" style="background: var(--orange);"></div>
+      09 &middot; Quarterly Messaging
+    </div>
+    <div class="nav-item" data-tab="cadence">
+      <div class="nav-dot" style="background: var(--gold);"></div>
+      10 &middot; Communication Cadence
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    As of April 22, 2026<br>
+    Apex + Human PM (TBD)<br>
+    Weekly ritual: Apex + Brooks
+  </div>
+</div>
+
+<!-- ============ MAIN ============ -->
+<div class="main">
+
+<!-- ==================== 01 OVERVIEW + NORTH STAR ==================== -->
+<div class="tab-content active" id="tab-overview">
+
+  <!-- Massive scoreboard hero -->
+  <div style="padding: 60px 60px 40px; background: linear-gradient(135deg, #0d1117 0%, #1e1a0e 50%, #0d1117 100%); border-bottom: 1px solid var(--border); text-align: center; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(240,180,41,0.08) 0%, transparent 70%); pointer-events: none;"></div>
+    <div style="position: absolute; bottom: -40%; left: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(255,77,94,0.05) 0%, transparent 70%); pointer-events: none;"></div>
+
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px;">Business Mastery 2026 &middot; Monthly Ticket Pace</div>
+
+    <!-- Giant center number -->
+    <div style="font-size: 80px; font-weight: 900; letter-spacing: -2px; color: #ffffff; line-height: 1;">237</div>
+    <div style="font-size: 22px; font-weight: 300; color: var(--text-dim); margin-top: 4px;">tickets YTD of 1,208 annual goal</div>
+
+    <!-- Wide progress bar -->
+    <div style="max-width: 700px; margin: 28px auto 0; position: relative;">
+      <div style="height: 14px; background: rgba(255,255,255,0.06); border-radius: 7px; overflow: hidden;">
+        <div style="width: 19.6%; height: 100%; border-radius: 7px; background: linear-gradient(90deg, var(--red), var(--gold)); box-shadow: 0 0 20px rgba(240,180,41,0.3);"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; font-weight: 600;">
+        <span style="color: var(--gold);">19.6% YTD</span>
+        <span style="color: var(--red);">65% of prorated plan &middot; AT RISK</span>
+      </div>
+    </div>
+
+    <!-- 4 scoreboard cards -->
+    <div class="scoreboard">
+      <div class="score-card risk">
+        <div class="sc-badge">AT RISK</div>
+        <div class="sc-label">April Pace</div>
+        <div class="sc-num">TBD / 128</div>
+        <div class="sc-sub">April goal &middot; current MTD pending data refresh</div>
+      </div>
+      <div class="score-card risk">
+        <div class="sc-badge">-47% LY</div>
+        <div class="sc-label">YTD vs Plan</div>
+        <div class="sc-num">237 / 1,208</div>
+        <div class="sc-sub">$1.49M of $2.28M prorated &middot; 65% of plan</div>
+      </div>
+      <div class="score-card">
+        <div class="sc-badge" style="background: var(--gold); color: #0a0d12;">99/1/0</div>
+        <div class="sc-label">Channel Mix (Current)</div>
+        <div class="sc-num">99%</div>
+        <div class="sc-sub">Paid &middot; Database 1% &middot; Other 0% (target 80/15/5)</div>
+      </div>
+      <div class="score-card pending">
+        <div class="sc-badge">PENDING</div>
+        <div class="sc-label">The Constraint</div>
+        <div class="sc-num">App &rarr; Booked</div>
+        <div class="sc-sub">TBD % &middot; Pending Brooks data pull</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- Pace story -->
+    <div class="section">
+      <div class="section-number">01 &middot; The Pace Story</div>
+      <h2>Where we are, why it matters, what we're fixing</h2>
+      <p>Business Mastery is an <strong>evergreen revenue engine</strong>. 2026's annual ticket goal is <strong>1,208</strong>. Measurement is monthly, not campaign-bounded. The Nov 2026 event anchors the calendar, but every month has its own pace number.</p>
+      <p style="margin-top: 14px;">Through Week 15 of 2026 we are at <strong>237 tickets &middot; 19.6%</strong>. Prorated plan at week 15 is approximately <strong>$2.28M in revenue</strong>. Actual is <strong>$1.49M &middot; 65%</strong>. That is not a copy problem. That is a <strong>pace problem with a constraint underneath it</strong> (see Tab 05).</p>
+
+      <div class="principle-box risk" style="margin-top: 18px;">
+        <h4>Why 65% of plan matters more than the headline</h4>
+        <p>The -47% vs. LY number is the eye-catcher. The operating number is the 65%-of-prorated-plan gap. 35 points of pace gap across 9 remaining months is the math Apex and Brooks have to close. Every lever below maps to that.</p>
+      </div>
+    </div>
+
+    <!-- Monthly ticket grid -->
+    <div class="section">
+      <div class="section-number">02 &middot; 2026 Monthly Ticket Goals</div>
+      <h2>1,208 tickets, distributed</h2>
+      <p>These are <strong>ticket sales</strong>, not leads. At $10k+ per ticket, every cell represents a high-consideration, rep-closed purchase. The evergreen engine's job is to hit the cell, every month.</p>
+
+      <div class="month-grid">
+        <div class="month-cell"><div class="m-label">Jan</div><div class="m-goal">63</div><div class="m-actual">act TBD</div><div class="m-q" style="color: var(--q1);">Q1</div></div>
+        <div class="month-cell"><div class="m-label">Feb</div><div class="m-goal">78</div><div class="m-actual">act TBD</div><div class="m-q" style="color: var(--q1);">Q1</div></div>
+        <div class="month-cell"><div class="m-label">Mar</div><div class="m-goal">70</div><div class="m-actual">act TBD</div><div class="m-q" style="color: var(--q1);">Q1</div></div>
+        <div class="month-cell current"><div class="m-label">Apr</div><div class="m-goal">128</div><div class="m-actual" style="color: var(--gold);">IN FLIGHT</div><div class="m-q" style="color: var(--q2);">Q2</div></div>
+        <div class="month-cell"><div class="m-label">May</div><div class="m-goal">125</div><div class="m-actual">—</div><div class="m-q" style="color: var(--q2);">Q2</div></div>
+        <div class="month-cell"><div class="m-label">Jun</div><div class="m-goal">136</div><div class="m-actual">—</div><div class="m-q" style="color: var(--q2);">Q2</div></div>
+        <div class="month-cell"><div class="m-label">Jul</div><div class="m-goal">161</div><div class="m-actual">—</div><div class="m-q" style="color: var(--q3);">Q3</div></div>
+        <div class="month-cell"><div class="m-label">Aug</div><div class="m-goal">74</div><div class="m-actual">—</div><div class="m-q" style="color: var(--q3);">Q3</div></div>
+        <div class="month-cell"><div class="m-label">Sep</div><div class="m-goal">79</div><div class="m-actual">—</div><div class="m-q" style="color: var(--q3);">Q3</div></div>
+        <div class="month-cell"><div class="m-label">Oct</div><div class="m-goal">98</div><div class="m-actual">—</div><div class="m-q" style="color: var(--q4);">Q4</div></div>
+        <div class="month-cell"><div class="m-label">Nov</div><div class="m-goal">91</div><div class="m-actual">—</div><div class="m-q" style="color: var(--q4);">Q4</div></div>
+        <div class="month-cell"><div class="m-label">Dec</div><div class="m-goal">105</div><div class="m-actual">—</div><div class="m-q" style="color: var(--q4);">Q4</div></div>
+      </div>
+      <div style="font-size: 12px; color: var(--text-dim); margin-top: 10px;">
+        Quarter legend:
+        <span class="q-tag q1" style="margin-left: 8px;">Q1 · PAST</span>
+        <span class="q-tag q2" style="margin-left: 4px;">Q2 · CURRENT</span>
+        <span class="q-tag q3" style="margin-left: 4px;">Q3 · NEXT</span>
+        <span class="q-tag q4" style="margin-left: 4px;">Q4 · EVENT</span>
+      </div>
+    </div>
+
+    <!-- The Constraint -->
+    <div class="section">
+      <div class="section-number">03 &middot; The Constraint</div>
+      <h2>Leak is App &rarr; Booked Call</h2>
+      <p>Paid media produces applications. Drop-off happens before rep calls. Four numbers block the pace math — all pending Brooks data pull per Jesse's decision to <strong>keep placeholders visible and not delay the plan</strong>.</p>
+
+      <table class="asset-table">
+        <thead>
+          <tr>
+            <th>Funnel Stage</th>
+            <th>Current</th>
+            <th>Status</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>App &rarr; Booked Call %</td><td><span class="pending-badge">TBD</span></td><td>Pending Brooks</td><td>Sales data pull</td></tr>
+          <tr><td>Booked &rarr; Held %</td><td><span class="pending-badge">TBD</span></td><td>Pending Brooks</td><td>Sales data pull</td></tr>
+          <tr><td>Held &rarr; Sold %</td><td><span class="pending-badge">TBD</span></td><td>Pending Brooks</td><td>Sales data pull</td></tr>
+          <tr><td>Speed-to-Call (avg)</td><td><span class="pending-badge">TBD</span></td><td>Pending Brooks</td><td>Sales data pull</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 14px; font-size: 14px; color: var(--text-dim);">Full funnel + Brooks Slack-ask draft in <strong>Tab 05 &middot; Call Enablement</strong>.</p>
+    </div>
+
+    <!-- The Four Levers -->
+    <div class="section">
+      <div class="section-number">04 &middot; The Four Monthly Levers</div>
+      <h2>What Apex + Brooks move every week</h2>
+      <div class="lever-grid">
+        <div class="lever">
+          <div class="lever-num">Lever 1</div>
+          <h4>Pace</h4>
+          <p>On / behind / ahead vs. monthly ticket goal. The canonical measurement.</p>
+        </div>
+        <div class="lever">
+          <div class="lever-num">Lever 2</div>
+          <h4>Channel Mix</h4>
+          <p>Paid : database : referral : partner split. Target shift off 99% paid.</p>
+        </div>
+        <div class="lever">
+          <div class="lever-num">Lever 3</div>
+          <h4>Creative</h4>
+          <p>Current angle conversion vs. queue. Quarterly creative refresh ritual.</p>
+        </div>
+        <div class="lever">
+          <div class="lever-num">Lever 4</div>
+          <h4>Call Enablement</h4>
+          <p>Is the leak getting smaller? App &rarr; booked, booked &rarr; held, held &rarr; sold, speed-to-call.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 North Stars -->
+    <div class="section">
+      <div class="section-number">05 &middot; Six Quarterly North Stars (2026)</div>
+      <h2>What we measure. Nothing else.</h2>
+      <table class="asset-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Metric</th>
+            <th>Baseline</th>
+            <th>Q2 Target</th>
+            <th>Q4 Target</th>
+            <th>Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Monthly ticket pace vs. goal</td>
+            <td><span class="tag red">65% AT RISK</span></td>
+            <td>85%+ end Q2</td>
+            <td>95%+ annual</td>
+            <td><span class="owner-pill apex">Apex</span> + <span class="owner-pill brooks">Brooks</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>App &rarr; Booked Call %</td>
+            <td><span class="pending-badge">TBD</span></td>
+            <td>+X pp once baselined</td>
+            <td>Stable at target</td>
+            <td><span class="owner-pill brooks">Brooks</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Database contribution to tickets</td>
+            <td>~1%</td>
+            <td>5%</td>
+            <td>10%</td>
+            <td><span class="owner-pill apex">Apex</span></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>% of leads that are business owners</td>
+            <td><span class="pending-badge">TBD</span></td>
+            <td>Measured + benchmarked</td>
+            <td>Target once baselined</td>
+            <td><span class="owner-pill">Megan</span></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Post-event 6-week integration completion</td>
+            <td><span class="tag dim">Does not exist</span></td>
+            <td>Program designed</td>
+            <td>First cohort through</td>
+            <td><span class="owner-pill apex">Apex</span> + <span class="owner-pill">Emily</span></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>BM &rarr; coaching / IC ascension %</td>
+            <td><span class="pending-badge">TBD</span></td>
+            <td>Measured</td>
+            <td>Target once baselined</td>
+            <td><span class="owner-pill apex">Apex</span> + <span class="owner-pill">Melvin</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- The Ritual -->
+    <div class="section">
+      <div class="section-number">06 &middot; The Joint Ritual</div>
+      <h2>Apex + Brooks &mdash; non-negotiable</h2>
+      <p>Beth's secret sauce with the original BM: weekly Brooks alignment + joint presentation to Tony. "We're partners, we're doing this together." Other BM managers threw each other under the bus. This ritual made flesh is how we rebuild that relationship mechanic.</p>
+
+      <div class="card-grid three" style="margin-top: 18px;">
+        <div class="card">
+          <div class="card-accent green"></div>
+          <h3>Weekly &middot; 60 min</h3>
+          <p><strong>Apex + Brooks.</strong> Pace this week, constraint status, top 3 decisions, four levers. Shared doc updated live.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent gold"></div>
+          <h3>Monthly &middot; 90 min</h3>
+          <p><strong>Apex + Brooks.</strong> Channel mix review, creative queue status, database segment sprint planning.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent purple"></div>
+          <h3>Quarterly &middot; Half-day</h3>
+          <p><strong>Apex + Brooks + Taylor + Megan + Ginny.</strong> Critical messages + creative direction for next quarter. Reborn "Brooks + Beth + Anna" ritual.</p>
+        </div>
+      </div>
+
+      <div class="quote">
+        <p>"Brooke didn't want to hear any of that. He was like, nope, you're my partner, we're doing this together."</p>
+        <div class="attrib">— Beth Pikulski, 2026-04-22 call [11:28]</div>
+      </div>
+    </div>
+
+    <!-- Open Questions -->
+    <div class="section">
+      <div class="section-number">07 &middot; Open Questions</div>
+      <h2>What's still blocking deeper tabs</h2>
+      <p>Sparring-partner posture: these stay visible on the dashboard so Jesse sees what's pending every time he opens the plan. Seven unresolved items.</p>
+
+      <div class="oq-panel">
+        <h4>Open items &middot; as of 2026-04-22</h4>
+        <div class="oq-item">
+          <div class="oq-num">1</div>
+          <div class="oq-q">
+            <div>The four funnel conversion numbers (app&rarr;booked, booked&rarr;held, held&rarr;sold, speed-to-call)</div>
+            <div class="oq-resolver">Resolver: Brooks &middot; Blocks: Tab 05 quant, Tab 01 pace math</div>
+          </div>
+        </div>
+        <div class="oq-item">
+          <div class="oq-num">2</div>
+          <div class="oq-q">
+            <div>% of leads that are business owners (quality-of-lead metric)</div>
+            <div class="oq-resolver">Resolver: Megan + Brooks &middot; Blocks: Tab 02, 06</div>
+          </div>
+        </div>
+        <div class="oq-item">
+          <div class="oq-num">3</div>
+          <div class="oq-q">
+            <div>BM ticket &rarr; coaching / IC ascension %</div>
+            <div class="oq-resolver">Resolver: Melvin + Apex &middot; Blocks: Tab 08</div>
+          </div>
+        </div>
+        <div class="oq-item">
+          <div class="oq-num">4</div>
+          <div class="oq-q">
+            <div>Database: Q2 sprint or Q3 foundation build?</div>
+            <div class="oq-resolver">Resolver: Jesse &middot; Blocks: Tab 07</div>
+          </div>
+        </div>
+        <div class="oq-item">
+          <div class="oq-num">5</div>
+          <div class="oq-q">
+            <div>Which 2020 legacy plays do we evaluate? (HBR, Owner/Operator Quiz, Corporate Giving, BRT Toolkit)</div>
+            <div class="oq-resolver">Resolver: Jesse + Brooks &middot; Blocks: Tab 03 initiatives queue</div>
+          </div>
+        </div>
+        <div class="oq-item">
+          <div class="oq-num">6</div>
+          <div class="oq-q">
+            <div>% of design team capacity carved for BM (creative routing gap)</div>
+            <div class="oq-resolver">Resolver: Jesse + Ginny &middot; Blocks: Tab 06, creative queue</div>
+          </div>
+        </div>
+        <div class="oq-item">
+          <div class="oq-num">7</div>
+          <div class="oq-q">
+            <div><strong>Human PM paired with Apex</strong> &mdash; Jesse, Beth, new hire, or Brooks?</div>
+            <div class="oq-resolver">Resolver: Jesse &middot; Blocks: ownership formalization across all tabs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /tab overview -->
+
+
+<!-- ==================== 02 ANNUAL SHAPE ==================== -->
+<div class="tab-content" id="tab-annual">
+  <div class="hero">
+    <div class="hero-label">02 &middot; Annual Shape</div>
+    <h1>Annual <span>Shape</span></h1>
+    <div class="subtitle">Event-anchored annual container &middot; quarterly operating rhythm</div>
+    <div class="hero-bar"></div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="number gold">1,208</div><div class="label">Tickets 2026</div></div>
+      <div class="hero-stat"><div class="number">Nov 2026</div><div class="label">Anchor Event</div></div>
+      <div class="hero-stat"><div class="number purple">4</div><div class="label">Quarterly Seasons</div></div>
+      <div class="hero-stat"><div class="number green">6wk</div><div class="label">Pre + Post Arc</div></div>
+    </div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-number">01 &middot; Monthly Ticket Plan</div>
+      <h2>12-month grid, same numbers, annual container</h2>
+      <div class="month-grid">
+        <div class="month-cell"><div class="m-label">Jan</div><div class="m-goal">63</div><div class="m-actual">Q1</div></div>
+        <div class="month-cell"><div class="m-label">Feb</div><div class="m-goal">78</div><div class="m-actual">Q1</div></div>
+        <div class="month-cell"><div class="m-label">Mar</div><div class="m-goal">70</div><div class="m-actual">Q1</div></div>
+        <div class="month-cell current"><div class="m-label">Apr</div><div class="m-goal">128</div><div class="m-actual" style="color: var(--gold);">Q2 &middot; now</div></div>
+        <div class="month-cell"><div class="m-label">May</div><div class="m-goal">125</div><div class="m-actual">Q2</div></div>
+        <div class="month-cell"><div class="m-label">Jun</div><div class="m-goal">136</div><div class="m-actual">Q2</div></div>
+        <div class="month-cell"><div class="m-label">Jul</div><div class="m-goal">161</div><div class="m-actual">Q3</div></div>
+        <div class="month-cell"><div class="m-label">Aug</div><div class="m-goal">74</div><div class="m-actual">Q3</div></div>
+        <div class="month-cell"><div class="m-label">Sep</div><div class="m-goal">79</div><div class="m-actual">Q3</div></div>
+        <div class="month-cell"><div class="m-label">Oct</div><div class="m-goal">98</div><div class="m-actual">Q4</div></div>
+        <div class="month-cell"><div class="m-label">Nov</div><div class="m-goal">91</div><div class="m-actual" style="color: var(--q4);">Q4 &middot; EVENT</div></div>
+        <div class="month-cell"><div class="m-label">Dec</div><div class="m-goal">105</div><div class="m-actual">Q4</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">02 &middot; Pre / Event / Post Integration Arc</div>
+      <h2>Anchored to BM Nov 2026</h2>
+      <p>Beth's insight: <em>"It was kind of like we asked you out to the prom on the first date, and then we dumped you right after."</em> The 6-week pre-story + post-story arc exists to fix that. Pre-event builds the story. Event delivers. Post-event integrates &mdash; which is also where BM &rarr; coaching / IC cross-sell happens.</p>
+
+      <div class="arc-row">
+        <div class="arc-phase pre">
+          <div class="arc-label">Pre-Event (6 wk)</div>
+          <h4>Build the story</h4>
+          <p>~Oct 1 &rarr; Nov 10. Creative refresh for final push. Book-heavy nurture for booked tickets. Rep handoff choreography tightens. Integration pre-frame drops.</p>
+        </div>
+        <div class="arc-phase event">
+          <div class="arc-label">Event (5 days)</div>
+          <h4>Deliver &middot; Capture</h4>
+          <p>Nov 10&ndash;14, 2026 (placeholder dates). Live testimonial production per Beth's SOP &mdash; mapped themes, planned shoots, transformation beats. Content bank for 2027.</p>
+        </div>
+        <div class="arc-phase post">
+          <div class="arc-label">Post-Event Integration (6 wk)</div>
+          <h4>Don't drop them</h4>
+          <p>~Nov 15 &rarr; Dec 27. First cohort through the integration arc (North Star #5). Cross-sell path to Coaching + Inner Circle. Dec ticket pace ($105 goal) depends on this arc working.</p>
+        </div>
+      </div>
+
+      <div class="principle-box" style="margin-top: 20px;">
+        <h4>Why the arc is load-bearing</h4>
+        <p>The integration arc is the single new structural piece the 2020 deck tried and COVID killed. Without it, BM is still a transactional event. With it, BM becomes a belt-ascension program &mdash; which is the only path to ascension economics and the only way the Dec pace number works year after year.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">03 &middot; Seasons Overlap</div>
+      <h2>Quarters overlap &mdash; Beth's "seasons" model</h2>
+      <p>Beth: <em>"We would start the plan for the next event like a couple weeks before that event was actually happening."</em> Quarter planning overlaps: Q1 wrap bleeds into Q2 plan. Q3 draft begins mid-Q2. Tab 09 houses the critical-message ritual that drives this.</p>
+
+      <div class="placeholder-box">
+        <div class="placeholder-label">Skeleton &middot; Visual pending</div>
+        <p>Gantt-style overlap diagram to render: 4 quarter lanes across 12 months, with 2-week overlap zones between quarters. Same visual language as Beth's "seasons" description. Planned for v0.2.</p>
+        <p class="dim">Owner: Apex. Blocker: Human PM assignment + v0 sign-off from Jesse.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ==================== 03 INITIATIVES BY QUARTER ==================== -->
+<div class="tab-content" id="tab-initiatives">
+  <div class="hero">
+    <div class="hero-label">03 &middot; Initiatives by Quarter</div>
+    <h1>Initiatives by <span>Quarter</span></h1>
+    <div class="subtitle">Past &middot; Current &middot; Next &middot; Event. Every initiative has an owner + status.</div>
+    <div class="hero-bar"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <p>Format modeled on 2020-deck Slide 10 (Opt/Max initiatives by quarter). Status flags inherited from 2020 deck pattern: <span class="status-flag researching">Researching</span> <span class="status-flag pitched">Pitched</span> <span class="status-flag approved">Approved</span> <span class="status-flag inflight">In Flight</span> <span class="status-flag killed">Killed</span>. Every cell links to a month on Tab 04 via quarter color + initiative name.</p>
+    </div>
+
+    <!-- Q1 -->
+    <div class="section">
+      <div class="section-number" style="color: var(--q1);">Q1 2026 &middot; PAST</div>
+      <h2><span class="q-tag q1">Q1 · Jan–Mar</span> &nbsp; What we ran, what we learned</h2>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-accent blue"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag inflight">In Flight</span>
+            <span class="owner-pill">Megan</span>
+            <span class="q-tag q1">Q1 &middot; Jan-Mar</span>
+          </div>
+          <h3>Paid Media Engine (continuous)</h3>
+          <p>99% of ticket flow. Runs every month. Q1 delivered 211 tickets (63+78+70). <strong>Leak:</strong> app &rarr; booked call (see Tab 05). Creative refresh cadence too slow.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent blue"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag pitched">Pitched</span>
+            <span class="owner-pill apex">Apex</span>
+            <span class="q-tag q1">Q1 &middot; Mar</span>
+          </div>
+          <h3>7 Forces Database Nurture (drafted, in review)</h3>
+          <p>Database play drafted in Q1. Aimed at ~1% &rarr; 5% database contribution target. Brief in review per build state. First touch dependent on creative slot from Ginny rotation.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent red"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag killed">Killed</span>
+            <span class="owner-pill tbd">TBD</span>
+            <span class="q-tag q1">Q1</span>
+          </div>
+          <h3>2020-era HBR Partnership (as structured)</h3>
+          <p>Retired. 2020 structure is stale. <strong>Candidate for reimagining</strong> under a 2026 partnership frame &mdash; Q3 evaluation (see below).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 CURRENT -->
+    <div class="section">
+      <div class="section-number" style="color: var(--q2);">Q2 2026 &middot; CURRENT</div>
+      <h2><span class="q-tag q2">Q2 · Apr–Jun</span> &nbsp; In-flight + decisions this quarter</h2>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-accent gold"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag inflight">In Flight</span>
+            <span class="owner-pill">Megan</span>
+            <span class="q-tag q2">Q2 &middot; Apr-Jun</span>
+          </div>
+          <h3>Paid Media &mdash; creative refresh cycle</h3>
+          <p>128 Apr / 125 May / 136 Jun = 389 tickets this quarter. New angles drop monthly. <strong>Gap:</strong> still no dedicated BM creative slot in Ginny's rotation.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent gold"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag approved">Approved</span>
+            <span class="owner-pill apex">Apex</span>
+            <span class="owner-pill brooks">Brooks</span>
+            <span class="q-tag q2">Q2 &middot; Apr</span>
+          </div>
+          <h3>Brooks Funnel Diagnostic + Joint Ritual Launch</h3>
+          <p>Weekly Apex + Brooks ritual starts this month. First artifact: the 4 Brooks funnel numbers land (Tab 05). Second artifact: App &rarr; booked speed-to-call SLA proposal.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent gold"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag pitched">Pitched</span>
+            <span class="owner-pill apex">Apex</span>
+            <span class="owner-pill jesse">Jesse</span>
+            <span class="q-tag q2">Q2 &middot; May</span>
+          </div>
+          <h3>First Quarterly Critical Messaging Session</h3>
+          <p>Early May. Apex + Brooks + Taylor + Megan + Ginny. Reborn Brooks+Beth+Anna ritual. Output: 3&ndash;5 critical messages to drive Q3 creative + email.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent gold"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag researching">Researching</span>
+            <span class="owner-pill apex">Apex</span>
+            <span class="q-tag q2">Q2</span>
+          </div>
+          <h3>7 Forces Nurture &mdash; deployment</h3>
+          <p>Drafted Q1. Q2 decision point: Q2 sprint or Q3 foundation? <span class="pending-badge">Open question #4 &middot; Jesse</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 DRAFT -->
+    <div class="section">
+      <div class="section-number" style="color: var(--q3);">Q3 2026 &middot; DRAFT</div>
+      <h2><span class="q-tag q3">Q3 · Jul–Sep</span> &nbsp; Planning state, candidates surfacing</h2>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-accent purple"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag pitched">Pitched</span>
+            <span class="owner-pill apex">Apex</span>
+            <span class="owner-pill">Megan</span>
+            <span class="q-tag q3">Q3 &middot; Jul</span>
+          </div>
+          <h3>Owner/Operator Quiz &mdash; modernized</h3>
+          <p>2020 deck idea revived. New format: quiz-as-entry-point to a segmented Business Owner track in paid media. Quiz outputs route different applications to rep queue.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent purple"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag researching">Researching</span>
+            <span class="owner-pill apex">Apex</span>
+            <span class="owner-pill">Melvin</span>
+            <span class="q-tag q3">Q3 &middot; Aug-Sep</span>
+          </div>
+          <h3>BM &rarr; Coaching Ascension Play</h3>
+          <p>North Star #6. Post-BM-Aug cohort handoff to coaching strategy session. Depends on ascension baseline number (open Q3) and Melvin alignment.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent purple"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag researching">Researching</span>
+            <span class="owner-pill tbd">Agency TBD</span>
+            <span class="q-tag q3">Q3</span>
+          </div>
+          <h3>Corporate Giving / Partnership Reimagined</h3>
+          <p>2020 HBR-style initiative reframed: not media buy, but exec-community partnership. B2B-native pipeline. Pending partner scoping.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent purple"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag researching">Researching</span>
+            <span class="owner-pill apex">Apex</span>
+            <span class="q-tag q3">Q3</span>
+          </div>
+          <h3>Graduate List Reactivation Sprint</h3>
+          <p>Focused 6-week sprint on BM graduate list. Cross-pollinate with post-event integration arc from prior BM events. Database contribution lever.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 OUTLINE -->
+    <div class="section">
+      <div class="section-number" style="color: var(--q4);">Q4 2026 &middot; OUTLINE</div>
+      <h2><span class="q-tag q4">Q4 · Oct–Dec &middot; EVENT</span> &nbsp; Pre/post integration arc</h2>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-accent orange"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag researching">Researching</span>
+            <span class="owner-pill apex">Apex</span>
+            <span class="owner-pill">Emily</span>
+            <span class="q-tag q4">Q4 &middot; Oct-Nov</span>
+          </div>
+          <h3>6-Week Pre-Event Arc (first run)</h3>
+          <p>Beth's insight made flesh. 6-week pre-story for booked tickets. Hand-off choreography. Integration pre-frame. Drives event-week show-rate + post-event capture quality.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent orange"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag researching">Researching</span>
+            <span class="owner-pill apex">Apex</span>
+            <span class="owner-pill">Ginny</span>
+            <span class="q-tag q4">Q4 &middot; Nov</span>
+          </div>
+          <h3>Testimonial Production SOP (on-site)</h3>
+          <p>Beth's planned testimonial shoot SOP: mapped themes, planned cast, transformation beats, specific numbers captured on-site. Content bank for 2027.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent orange"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag researching">Researching</span>
+            <span class="owner-pill apex">Apex</span>
+            <span class="owner-pill">Emily</span>
+            <span class="q-tag q4">Q4 &middot; Nov-Dec</span>
+          </div>
+          <h3>Post-Event Integration Arc (first cohort)</h3>
+          <p>North Star #5 lands here. 6-week post-event arc. Attendees don't get dropped. Also the BM &rarr; coaching / IC cross-sell window.</p>
+        </div>
+        <div class="card">
+          <div class="card-accent orange"></div>
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <span class="status-flag researching">Researching</span>
+            <span class="owner-pill apex">Apex</span>
+            <span class="q-tag q4">Q4 &middot; Dec</span>
+          </div>
+          <h3>December Pace Play (105 ticket goal)</h3>
+          <p>Historically lean month. Feed from integration arc attendees + graduate list. Without integration arc landing, Dec gets hard. This is the test of the model.</p>
+        </div>
+      </div>
+
+      <div class="principle-box" style="margin-top: 24px;">
+        <h4>2020-deck candidates still on the bench</h4>
+        <p>Unknown Direct Mail, BRT Culture Toolkit, Holiday Plan (the $8,995 pricing gone, but the seasonality play still live). Open question #5 &mdash; which do we evaluate, and when? Pending Jesse + Brooks decision.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ==================== 04 MONTHLY FLIGHT PLAN ==================== -->
+<div class="tab-content" id="tab-monthly">
+  <div class="hero">
+    <div class="hero-label">04 &middot; Monthly Flight Plan</div>
+    <h1>Monthly <span>Flight Plan</span></h1>
+    <div class="subtitle">2020 Slide 8 pattern &middot; Every cell tagged to its quarterly initiative</div>
+    <div class="hero-bar"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <p>Modeled on 2020 Slide 8 Gantt. Rows = workstreams. Columns = months. <strong>Cells color-coded by quarter</strong> (Q1 blue, Q2 gold, Q3 purple, Q4 orange) so every month-level activity visibly inherits from its quarterly initiative. Pricing row is <strong>promotional windows only</strong> &mdash; not the structural $10k+ ticket price.</p>
+
+      <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+        <span style="font-size: 11px; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase;">Legend:</span>
+        <span class="q-tag q1">Q1 · Past</span>
+        <span class="q-tag q2">Q2 · Current</span>
+        <span class="q-tag q3">Q3 · Next</span>
+        <span class="q-tag q4">Q4 · Event</span>
+        <span class="pending-badge">Pending / TBD</span>
+      </div>
+
+      <div class="gantt-wrap">
+        <table class="gantt">
+          <thead>
+            <tr>
+              <th class="row-label">Workstream</th>
+              <th>Jan</th><th>Feb</th><th>Mar</th>
+              <th style="color: var(--gold);">Apr</th><th>May</th><th>Jun</th>
+              <th>Jul</th><th>Aug</th><th>Sep</th>
+              <th>Oct</th><th style="color: var(--q4);">Nov</th><th>Dec</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- MARKETING / PROMO GROUP -->
+            <tr><td colspan="13" class="gantt-row-group">Marketing &middot; Promo</td></tr>
+            <tr>
+              <td class="row-label">Creative refresh cycle</td>
+              <td class="cell"><span class="cell-bar q1">Refresh v1</span></td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar q1">Refresh v2</span></td>
+              <td class="cell"><span class="cell-bar q2">Refresh v3</span></td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar q2">Q2 refresh</span></td>
+              <td class="cell"><span class="cell-bar q3">Q3 refresh</span></td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar q3">Q3 refresh v2</span></td>
+              <td class="cell"><span class="cell-bar q4">Pre-event refresh</span></td>
+              <td class="cell"><span class="cell-bar q4">Event</span></td>
+              <td class="cell"><span class="cell-bar q4">Post-event</span></td>
+            </tr>
+            <tr>
+              <td class="row-label">Quarterly Critical Msg ritual</td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar q2">First session</span></td>
+              <td class="cell"></td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar q3">Q3&rarr;Q4</span></td>
+              <td class="cell"></td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar q4">Post-event</span></td>
+              <td class="cell"></td>
+            </tr>
+            <tr>
+              <td class="row-label">Testimonial production</td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"></td><td class="cell"></td>
+              <td class="cell"><span class="cell-bar q2">SOP draft</span></td>
+              <td class="cell"></td><td class="cell"></td>
+              <td class="cell"><span class="cell-bar q3">Pre-prod</span></td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar q4">On-site shoot</span></td>
+              <td class="cell"><span class="cell-bar q4">Post-prod</span></td>
+            </tr>
+
+            <!-- ADVERTISING GROUP -->
+            <tr><td colspan="13" class="gantt-row-group">Advertising</td></tr>
+            <tr>
+              <td class="row-label">Facebook / Meta (primary)</td>
+              <td class="cell"><span class="cell-bar q1">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q1">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q1">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q2">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q2">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q2">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q3">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q3">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q3">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q4">Pre-event push</span></td>
+              <td class="cell"><span class="cell-bar q4">Event push</span></td>
+              <td class="cell"><span class="cell-bar q4">Always-on</span></td>
+            </tr>
+            <tr>
+              <td class="row-label">LinkedIn (B2B)</td>
+              <td class="cell"><span class="cell-bar dim">Baseline</span></td>
+              <td class="cell"><span class="cell-bar dim">Baseline</span></td>
+              <td class="cell"><span class="cell-bar dim">Baseline</span></td>
+              <td class="cell"><span class="cell-bar q2">Baseline</span></td>
+              <td class="cell"><span class="cell-bar q2">Baseline</span></td>
+              <td class="cell"><span class="cell-bar q2">Baseline</span></td>
+              <td class="cell"><span class="cell-bar q3">Owner/Op quiz</span></td>
+              <td class="cell"><span class="cell-bar q3">Owner/Op quiz</span></td>
+              <td class="cell"><span class="cell-bar q3">Owner/Op quiz</span></td>
+              <td class="cell"><span class="cell-bar q4">Pre-event</span></td>
+              <td class="cell"><span class="cell-bar q4">Event</span></td>
+              <td class="cell"><span class="cell-bar q4">Post</span></td>
+            </tr>
+            <tr>
+              <td class="row-label">Google (search + YouTube)</td>
+              <td class="cell"><span class="cell-bar dim">Always-on</span></td>
+              <td class="cell"><span class="cell-bar dim">Always-on</span></td>
+              <td class="cell"><span class="cell-bar dim">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q2">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q2">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q2">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q3">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q3">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q3">Always-on</span></td>
+              <td class="cell"><span class="cell-bar q4">Event uplift</span></td>
+              <td class="cell"><span class="cell-bar q4">Event uplift</span></td>
+              <td class="cell"><span class="cell-bar q4">Post</span></td>
+            </tr>
+
+            <!-- FLIGHT PLAN PHASES -->
+            <tr><td colspan="13" class="gantt-row-group">Flight Plan Phases</td></tr>
+            <tr>
+              <td class="row-label">Pre-Event Arc (6 wk)</td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"><span class="cell-bar q4">Pre-arc</span></td>
+              <td class="cell"><span class="cell-bar q4">Pre-arc</span></td>
+              <td class="cell"></td>
+            </tr>
+            <tr>
+              <td class="row-label">Event (Nov 10-14, placeholder)</td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar q4">EVENT</span></td>
+              <td class="cell"></td>
+            </tr>
+            <tr>
+              <td class="row-label">Post-Event Integration Arc (6 wk)</td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar q4">Post-arc</span></td>
+              <td class="cell"><span class="cell-bar q4">Post-arc</span></td>
+            </tr>
+
+            <!-- CONTENT SERIES -->
+            <tr><td colspan="13" class="gantt-row-group">Content Series</td></tr>
+            <tr>
+              <td class="row-label">7 Forces Nurture (database)</td>
+              <td class="cell"></td><td class="cell"></td>
+              <td class="cell"><span class="cell-bar q1">Drafted</span></td>
+              <td class="cell"><span class="cell-bar q2">In review</span></td>
+              <td class="cell"><span class="cell-bar pending">Ship TBD</span></td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar q3">Sprint?</span></td>
+              <td class="cell"><span class="cell-bar q3">Sprint?</span></td>
+              <td class="cell"></td>
+              <td class="cell"></td>
+              <td class="cell"></td>
+              <td class="cell"></td>
+            </tr>
+            <tr>
+              <td class="row-label">Graduate reactivation</td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"><span class="cell-bar q3">Sprint</span></td>
+              <td class="cell"><span class="cell-bar q3">Sprint</span></td>
+              <td class="cell"><span class="cell-bar q3">Sprint</span></td>
+              <td class="cell"></td>
+              <td class="cell"></td>
+              <td class="cell"></td>
+            </tr>
+            <tr>
+              <td class="row-label">Owner/Operator Quiz</td>
+              <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+              <td class="cell"></td><td class="cell"></td>
+              <td class="cell"><span class="cell-bar q2">Build</span></td>
+              <td class="cell"><span class="cell-bar q3">Launch</span></td>
+              <td class="cell"><span class="cell-bar q3">Run</span></td>
+              <td class="cell"><span class="cell-bar q3">Run</span></td>
+              <td class="cell"><span class="cell-bar q4">Run</span></td>
+              <td class="cell"></td>
+              <td class="cell"></td>
+            </tr>
+
+            <!-- PRICING WINDOWS (promotional only) -->
+            <tr><td colspan="13" class="gantt-row-group">Pricing Windows &middot; promotional only</td></tr>
+            <tr>
+              <td class="row-label">Promo window</td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar pending">TBD</span></td>
+              <td class="cell"></td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar pending">TBD</span></td>
+              <td class="cell"></td>
+              <td class="cell"></td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar pending">TBD</span></td>
+              <td class="cell"></td>
+              <td class="cell"><span class="cell-bar q4">Event push</span></td>
+              <td class="cell"></td>
+            </tr>
+            <tr>
+              <td class="row-label">Monthly ticket goal</td>
+              <td class="cell"><span class="cell-bar q1">63</span></td>
+              <td class="cell"><span class="cell-bar q1">78</span></td>
+              <td class="cell"><span class="cell-bar q1">70</span></td>
+              <td class="cell"><span class="cell-bar q2">128</span></td>
+              <td class="cell"><span class="cell-bar q2">125</span></td>
+              <td class="cell"><span class="cell-bar q2">136</span></td>
+              <td class="cell"><span class="cell-bar q3">161</span></td>
+              <td class="cell"><span class="cell-bar q3">74</span></td>
+              <td class="cell"><span class="cell-bar q3">79</span></td>
+              <td class="cell"><span class="cell-bar q4">98</span></td>
+              <td class="cell"><span class="cell-bar q4">91</span></td>
+              <td class="cell"><span class="cell-bar q4">105</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number">Initiative &rarr; Month Inheritance</div>
+      <h2>Reading the grid</h2>
+      <p>Every cell's quarter color links it to an initiative on Tab 03. Example: <span class="cell-bar q3" style="display:inline-block; padding: 2px 8px;">Owner/Op quiz</span> on LinkedIn row in Jul-Sep ties to Q3 initiative "Owner/Operator Quiz &mdash; modernized". If a month cell can't point back to a named quarterly initiative on Tab 03, it doesn't belong on this grid.</p>
+      <div class="principle-box">
+        <h4>The two-dimension rule (from CLAUDE.md)</h4>
+        <p>Quarter = strategic container (what we're betting on). Month = operational detail (what Brooks and Megan see running). Month inherits from quarter &mdash; always. Prevents drift between "what we're betting on" and "what sales sees running."</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ==================== 05 CALL ENABLEMENT (THE LEAK) ==================== -->
+<div class="tab-content" id="tab-leak">
+  <div class="hero" style="background: linear-gradient(135deg, #0d1117 0%, #1e0e10 50%, #0d1117 100%);">
+    <div class="hero-label" style="color: var(--red);">05 &middot; Call Enablement</div>
+    <h1>The <span style="color: var(--red);">Leak</span></h1>
+    <div class="subtitle">App &rarr; Booked &rarr; Held &rarr; Sold &mdash; four numbers pending Brooks</div>
+    <div class="hero-bar" style="background: linear-gradient(90deg, var(--red), var(--gold));"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <p>Paid media produces applications. Drop-off happens before the rep call. Until the 4 Brooks numbers land, pace math has a hole. This tab is intentionally skeletal &mdash; it waits on data.</p>
+
+      <div class="funnel">
+        <div class="funnel-stage">
+          <div class="stage-name">Applications</div>
+          <div class="stage-num">Paid Media Output</div>
+        </div>
+        <div class="funnel-arrow">&rarr;</div>
+        <div class="funnel-stage leak">
+          <div class="stage-name">Booked Call</div>
+          <div class="stage-num tbd">TBD %</div>
+          <div style="margin-top: 8px;"><span class="pending-badge">Pending Brooks</span></div>
+        </div>
+        <div class="funnel-arrow">&rarr;</div>
+        <div class="funnel-stage leak">
+          <div class="stage-name">Call Held</div>
+          <div class="stage-num tbd">TBD %</div>
+          <div style="margin-top: 8px;"><span class="pending-badge">Pending Brooks</span></div>
+        </div>
+        <div class="funnel-arrow">&rarr;</div>
+        <div class="funnel-stage leak">
+          <div class="stage-name">Sold</div>
+          <div class="stage-num tbd">TBD %</div>
+          <div style="margin-top: 8px;"><span class="pending-badge">Pending Brooks</span></div>
+        </div>
+      </div>
+      <p style="margin-top: 16px; font-size: 13px; color: var(--text-dim);"><strong>Fourth number (not shown as a stage):</strong> Speed-to-Call average &mdash; minutes/hours from app submit to first rep outreach.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number" style="color: var(--red);">01 &middot; The Brooks Slack-ask</div>
+      <h2>Pending Brooks Response</h2>
+
+      <div class="placeholder-box">
+        <div class="placeholder-label">Draft &middot; Awaiting Jesse send / Apex&rarr;Brooks weekly</div>
+        <p>Hey Brooks &mdash; Jesse and I are tightening the BM operating plan and we need 4 numbers to make the pace math work. Can you send:</p>
+        <p style="margin-top: 8px;">1. <strong>Application &rarr; Booked Call %</strong> &mdash; what % of submitted applications end up with a booked call on the rep calendar?</p>
+        <p>2. <strong>Booked &rarr; Held %</strong> &mdash; of booked calls, what % actually happen (no-show rate)?</p>
+        <p>3. <strong>Held &rarr; Sold %</strong> &mdash; of held calls, what % convert to a ticket sale?</p>
+        <p>4. <strong>Speed to Call (avg)</strong> &mdash; from application submitted to rep calling, how many minutes/hours on average?</p>
+        <p style="margin-top: 8px;">Rough is fine &mdash; we'll refine with you in our first weekly. Also: want to start doing a weekly 60-min, Apex + you, on pace / constraint / top 3 decisions? Beth told me that was your secret sauce with her and I want us to run the same play. Let me know what day works.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number" style="color: var(--red);">02 &middot; Downstream dependencies</div>
+      <h2>What the 4 numbers unblock</h2>
+      <table class="asset-table">
+        <thead><tr><th>Depends on</th><th>What unlocks</th><th>Tab</th></tr></thead>
+        <tbody>
+          <tr><td>App &rarr; Booked %</td><td>Pace math on what paid spend produces in booked-call outcomes</td><td>Tab 01, 02</td></tr>
+          <tr><td>Booked &rarr; Held %</td><td>No-show SLA / reminder system priority</td><td>Tab 10 cadence</td></tr>
+          <tr><td>Held &rarr; Sold %</td><td>Rep-closer conversion &mdash; creative quality-of-lead hypothesis test</td><td>Tab 06 channel</td></tr>
+          <tr><td>Speed-to-Call avg</td><td>Speed-to-lead SOP proposal to Brooks</td><td>Tab 10 cadence</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ==================== 06 CHANNEL MIX ==================== -->
+<div class="tab-content" id="tab-channel-mix">
+  <div class="hero">
+    <div class="hero-label" style="color: var(--blue);">06 &middot; Channel Mix</div>
+    <h1>Channel <span style="color: var(--blue);">Mix</span></h1>
+    <div class="subtitle">99 / 1 / 0 today &mdash; target 80 / 15 / 5</div>
+    <div class="hero-bar" style="background: linear-gradient(90deg, var(--blue), var(--gold));"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-number" style="color: var(--blue);">01 &middot; Current State</div>
+      <h2>Where every ticket comes from today</h2>
+      <div style="margin-top: 16px;">
+        <div class="channel-row">
+          <div class="channel-name" style="color: var(--gold);">Paid</div>
+          <div class="channel-bar-track">
+            <div class="channel-bar-fill" style="width: 99%; background: var(--gold);"></div>
+          </div>
+          <div class="channel-pct" style="color: var(--gold);">99%</div>
+          <div class="channel-detail">Facebook / LinkedIn / Google / Meta</div>
+        </div>
+        <div class="channel-row">
+          <div class="channel-name" style="color: var(--purple);">Database</div>
+          <div class="channel-bar-track">
+            <div class="channel-bar-fill" style="width: 1%; background: var(--purple);"></div>
+          </div>
+          <div class="channel-pct" style="color: var(--purple);">1%</div>
+          <div class="channel-detail">7 Forces nurture drafted &middot; not live</div>
+        </div>
+        <div class="channel-row">
+          <div class="channel-name" style="color: var(--text-dim);">Other</div>
+          <div class="channel-bar-track">
+            <div class="channel-bar-fill" style="width: 0%; background: var(--text-dim);"></div>
+          </div>
+          <div class="channel-pct" style="color: var(--text-dim);">0%</div>
+          <div class="channel-detail">Referral / partner / organic &mdash; undeveloped</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number" style="color: var(--blue);">02 &middot; Target Mix (Quarterly)</div>
+      <h2>Shift the engine</h2>
+      <table class="asset-table">
+        <thead>
+          <tr><th>Channel</th><th>Q2 Target</th><th>Q3 Target</th><th>Q4 Target</th><th>Primary Lever</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color: var(--gold);">Paid</td>
+            <td>95%</td>
+            <td>88%</td>
+            <td>80%</td>
+            <td>Hold absolute volume; shift % by growing others</td>
+          </tr>
+          <tr>
+            <td style="color: var(--purple);">Database</td>
+            <td>5%</td>
+            <td>10%</td>
+            <td>15%</td>
+            <td>7 Forces ship &middot; graduate reactivation &middot; post-event integration</td>
+          </tr>
+          <tr>
+            <td>Referral / Partner</td>
+            <td>0%</td>
+            <td>2%</td>
+            <td>5%</td>
+            <td>Corporate Giving reimagined &middot; Q3 partnership scoping</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="principle-box">
+        <h4>Creative-routing gap is the blocker</h4>
+        <p>Beth flagged it in 2020 &mdash; Kristen (media) took some messages, rejected others; Danny (design) "plucked what she could." Today BM still has no dedicated creative slot in Ginny's rotation. Open question #6 &mdash; % of design team capacity carved for BM &mdash; must land before database growth targets are realistic.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number" style="color: var(--blue);">03 &middot; Skeleton &middot; To Be Developed</div>
+      <h2>What v0.2 adds</h2>
+      <div class="placeholder-box">
+        <div class="placeholder-label">Pending v0.2</div>
+        <p>Per-channel CAC, conversion rates, tickets/month attribution view. Requires Brooks data pull (Tab 05) + marketing-ops dashboard feed.</p>
+        <p class="dim">Owner: Apex + Megan. Blocker: Brooks data + dashboard feed spec.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ==================== 07 DATABASE REACTIVATION ==================== -->
+<div class="tab-content" id="tab-database">
+  <div class="hero">
+    <div class="hero-label" style="color: var(--purple);">07 &middot; Database Reactivation</div>
+    <h1>Database <span style="color: var(--purple);">Reactivation</span></h1>
+    <div class="subtitle">1% today &rarr; 10% by Q4 &middot; biggest underleveraged asset</div>
+    <div class="hero-bar" style="background: linear-gradient(90deg, var(--purple), var(--gold));"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-number" style="color: var(--purple);">01 &middot; Current State</div>
+      <h2>7 Forces nurture, graduate list, Unknowns</h2>
+      <table class="asset-table">
+        <thead><tr><th>Asset</th><th>Status</th><th>Owner</th><th>Next Gate</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>7 Forces Nurture (brief)</td>
+            <td><span class="status-flag pitched">Pitched / In Review</span></td>
+            <td><span class="owner-pill apex">Apex</span></td>
+            <td>Creative slot from Ginny</td>
+          </tr>
+          <tr>
+            <td>Graduate list &mdash; BM alumni</td>
+            <td><span class="status-flag researching">Researching</span></td>
+            <td><span class="owner-pill apex">Apex</span></td>
+            <td>List hygiene + segment map</td>
+          </tr>
+          <tr>
+            <td>Unknowns segment (2020 play)</td>
+            <td><span class="status-flag researching">Researching</span></td>
+            <td><span class="owner-pill tbd">TBD</span></td>
+            <td>Define "Unknown" in 2026 context (non-BM-touched buyers)</td>
+          </tr>
+          <tr>
+            <td>Coaching / IC cross-list</td>
+            <td><span class="status-flag researching">Researching</span></td>
+            <td><span class="owner-pill apex">Apex</span> + <span class="owner-pill">Melvin</span></td>
+            <td>Ascension path definition (Tab 08)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-number" style="color: var(--purple);">02 &middot; Segmentation Map</div>
+      <h2>Skeleton</h2>
+      <div class="placeholder-box">
+        <div class="placeholder-label">v0.2 &middot; pending segment definitions</div>
+        <p>Segments to draw: BM alumni (graduation date × cohort), UPW&rarr;BM candidates, business owner unknowns, past-applicants-never-closed, coaching crossover prospects. Depends on open question #4 (Q2 sprint vs. Q3 foundation).</p>
+        <p class="dim">Owner: Apex + Megan. Blocker: Jesse's Q2/Q3 call + CRM field audit.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number" style="color: var(--purple);">03 &middot; Open Questions (inherit from Tab 01)</div>
+      <h2>What blocks</h2>
+      <ul style="padding-left: 20px;">
+        <li>Q4 (Tab 01) &mdash; Q2 sprint or Q3 foundation?</li>
+        <li>Q6 (Tab 01) &mdash; % of design capacity carved for BM &rarr; impacts ship velocity</li>
+        <li>7 Forces creative route &mdash; Ginny rotation or contracted?</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ==================== 08 RETENTION & INTEGRATION ARC ==================== -->
+<div class="tab-content" id="tab-retention">
+  <div class="hero">
+    <div class="hero-label" style="color: var(--cyan);">08 &middot; Retention &amp; Integration</div>
+    <h1>Retention &amp; <span style="color: var(--cyan);">Integration Arc</span></h1>
+    <div class="subtitle">Don't drop them after the prom &middot; belt-ascension over transactional</div>
+    <div class="hero-bar" style="background: linear-gradient(90deg, var(--cyan), var(--gold));"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="quote">
+        <p>"It was kind of like we asked you out to the prom on the first date, and then we dumped you right after."</p>
+        <div class="attrib">— Beth Pikulski, 2026-04-22 call [11:41]</div>
+      </div>
+      <p style="margin-top: 14px;">Beth's 6-week pre/post-event arc is the single missing structural piece BM tried in 2020 and COVID killed. Rebuilding it in 2026 is North Star #5. Drives Dec pace. Drives BM &rarr; Coaching / IC ascension (North Star #6).</p>
+    </div>
+
+    <div class="section">
+      <div class="section-number" style="color: var(--cyan);">01 &middot; Proposed 6-week arc</div>
+      <h2>Design pending</h2>
+
+      <div class="arc-row">
+        <div class="arc-phase pre">
+          <div class="arc-label">Pre (6 wk)</div>
+          <h4>Story build</h4>
+          <p>Week -6 to -1. Pre-frame: what they're walking into. Hand-off choreography: who's the coach, what's the pre-work, what's the outcome story arc.</p>
+        </div>
+        <div class="arc-phase event">
+          <div class="arc-label">Event</div>
+          <h4>Deliver</h4>
+          <p>5 days. Testimonial production SOP runs here (Tab 03).</p>
+        </div>
+        <div class="arc-phase post">
+          <div class="arc-label">Post (6 wk)</div>
+          <h4>Integrate &middot; don't drop</h4>
+          <p>Week +1 to +6. Integration check-ins. Belt progression markers. Coaching / IC cross-sell window.</p>
+        </div>
+      </div>
+
+      <div class="placeholder-box" style="margin-top: 20px;">
+        <div class="placeholder-label">Pending design &middot; Q3-Q4</div>
+        <p>Weekly touchpoint design, integration assignments, belt/dojo framework, cross-sell choreography to coaching + IC, SOPs, templates.</p>
+        <p class="dim">Owner: <span class="owner-pill apex">Apex</span> + <span class="owner-pill">Emily</span> (contested &mdash; open question #7). Blocker: Ownership decision from Jesse.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number" style="color: var(--cyan);">02 &middot; Belt / Dojo concept</div>
+      <h2>From event to ongoing identity</h2>
+      <div class="placeholder-box">
+        <div class="placeholder-label">Concept sketch</div>
+        <p>Ascension metaphor for BM alumni &mdash; "belt" markers for integration milestones (implemented first 90-day plan, first meaningful business shift, first cohort anniversary). Turns BM from transactional event into a membership identity.</p>
+        <p class="dim">Rep-sold philosophy applies &mdash; marketing mirrors the belt moment, rep closes the coaching / IC ascension. Pending Jesse + Melvin input.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number" style="color: var(--cyan);">03 &middot; Cross-Sell Paths</div>
+      <h2>Where BM alumni go next</h2>
+      <table class="asset-table">
+        <thead><tr><th>From</th><th>To</th><th>Trigger</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td>BM alumni, 30-day post-event</td><td>Coaching strategy session</td><td>Belt-1 achievement check-in</td><td><span class="owner-pill apex">Apex</span> + <span class="owner-pill">Melvin</span></td></tr>
+          <tr><td>BM alumni, 6-mo post-event</td><td>Inner Circle invite</td><td>Belt-2 + revenue signal</td><td><span class="owner-pill apex">Apex</span> + <span class="owner-pill">Melvin</span></td></tr>
+          <tr><td>UPW grads + business owner segment</td><td>BM application</td><td>Existing path, needs dashboard</td><td><span class="owner-pill">Nick</span> + <span class="owner-pill apex">Apex</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ==================== 09 QUARTERLY MESSAGING ==================== -->
+<div class="tab-content" id="tab-messaging">
+  <div class="hero">
+    <div class="hero-label" style="color: var(--orange);">09 &middot; Quarterly Critical Messaging</div>
+    <h1>Critical <span style="color: var(--orange);">Messaging</span></h1>
+    <div class="subtitle">The Brooks + Beth + Anna ritual reborn</div>
+    <div class="hero-bar" style="background: linear-gradient(90deg, var(--orange), var(--gold));"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <p>Beth's most underrated practice: Fridays, quarterly, Brooks (client voice) + Beth (synthesis) + Anna (editorial / culture) mapped <strong>critical messages</strong> to drive the next quarter's creative, email, and rep talk tracks. Reborn for 2026 as: <strong>Apex + Brooks + Taylor + Megan + Ginny</strong>.</p>
+
+      <div class="quote">
+        <p>"Brooks brought client voice. Anna brought culture. I synthesized into critical messages for the next period."</p>
+        <div class="attrib">— Beth Pikulski, 2026-04-22 call [11:36]</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number" style="color: var(--orange);">01 &middot; The Session</div>
+      <h2>Half-day, quarterly, five people</h2>
+      <table class="asset-table">
+        <thead><tr><th>Role</th><th>Person</th><th>Brings</th></tr></thead>
+        <tbody>
+          <tr><td>Synthesizer</td><td><span class="owner-pill apex">Apex</span></td><td>Last quarter's pace data, creative performance, leak trends, the synthesis doc</td></tr>
+          <tr><td>Client voice</td><td><span class="owner-pill brooks">Brooks</span></td><td>What buyers are actually saying on calls, objections, language patterns</td></tr>
+          <tr><td>Editorial / culture</td><td><span class="owner-pill">Taylor</span></td><td>Brand cultural read, message lanes, narrative fit</td></tr>
+          <tr><td>Acquisition</td><td><span class="owner-pill">Megan</span></td><td>What's converting in paid, angle-level conversion data</td></tr>
+          <tr><td>Creative</td><td><span class="owner-pill">Ginny</span></td><td>Design constraints, creative route, testimonial-bank state</td></tr>
+        </tbody>
+      </table>
+
+      <div class="principle-box" style="margin-top: 18px;">
+        <h4>Output</h4>
+        <p>3&ndash;5 critical messages. Each message becomes the creative spine for next quarter across paid, email, LP, and rep talk tracks. Hand-off doc to Ginny for creative production. First session: early May 2026.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number" style="color: var(--orange);">02 &middot; Testimonial Production SOP</div>
+      <h2>Skeleton &middot; from Beth's practice</h2>
+      <div class="placeholder-box">
+        <div class="placeholder-label">Pending SOP build</div>
+        <p>Beth's testimonial SOP had 4 parts: (1) theme mapping in advance, (2) cast selection with Brooks input, (3) on-site shoot plan (transformation beats, specific numbers, story arc), (4) post-production routing to creative for paid, database, LP.</p>
+        <p class="dim">Owner: <span class="owner-pill apex">Apex</span> + <span class="owner-pill">Ginny</span>. First deliverable: Aug BM testimonial shoot plan.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-number" style="color: var(--orange);">03 &middot; Q2 Session Checklist</div>
+      <h2>What lands at the first session</h2>
+      <ul style="padding-left: 20px;">
+        <li>Scheduled: early May 2026 (half-day)</li>
+        <li>Pre-read: this flight plan + Apex's synthesis + Brooks' current-call-notes pull</li>
+        <li>Inputs due: Megan paid angle performance + Ginny creative-state audit</li>
+        <li>Output: 3&ndash;5 critical messages for Q3 + Ginny creative brief</li>
+        <li>Recurring: first Friday of each quarter going forward</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ==================== 10 COMMUNICATION CADENCE ==================== -->
+<div class="tab-content" id="tab-cadence">
+  <div class="hero" style="background: linear-gradient(135deg, #0d1117 0%, #1e1a0e 50%, #0d1117 100%);">
+    <div class="hero-label">10 &middot; Communication Cadence</div>
+    <h1>Cadence <span>Map</span></h1>
+    <div class="subtitle">Weekly email + SMS + call schedule across segments</div>
+    <div class="hero-bar"></div>
+  </div>
+  <div class="content">
+
+    <div class="section">
+      <div class="section-number">01 &middot; Weekly Cadence (by segment)</div>
+      <h2>Skeleton &middot; pending Brooks SLA + creative routing</h2>
+      <table class="asset-table">
+        <thead>
+          <tr>
+            <th>Segment</th>
+            <th>Email</th>
+            <th>SMS</th>
+            <th>Rep Call Trigger</th>
+            <th>Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cold paid lead &rarr; application</td>
+            <td>Nurture sequence (TBD)</td>
+            <td>Speed-to-lead SMS</td>
+            <td>Applied &mdash; SLA: <span class="pending-badge">TBD</span></td>
+            <td><span class="owner-pill">Megan</span> + <span class="owner-pill brooks">Brooks</span></td>
+          </tr>
+          <tr>
+            <td>Application, no call booked</td>
+            <td>3-touch email sequence</td>
+            <td>1-2 SMS follow-ups</td>
+            <td>Rep retry cadence: <span class="pending-badge">TBD</span></td>
+            <td><span class="owner-pill brooks">Brooks</span></td>
+          </tr>
+          <tr>
+            <td>Booked, no-show</td>
+            <td>Reschedule sequence</td>
+            <td>Same-day + next-day</td>
+            <td>Rep retry: immediate</td>
+            <td><span class="owner-pill brooks">Brooks</span></td>
+          </tr>
+          <tr>
+            <td>Held, not closed</td>
+            <td>Follow-up nurture</td>
+            <td>Light touch</td>
+            <td>Rep 7-day + 14-day retry</td>
+            <td><span class="owner-pill brooks">Brooks</span></td>
+          </tr>
+          <tr>
+            <td>Database &mdash; BM grads</td>
+            <td>7 Forces nurture (drafted)</td>
+            <td>None</td>
+            <td>Integration milestone triggers</td>
+            <td><span class="owner-pill apex">Apex</span> + <span class="owner-pill">Emily</span></td>
+          </tr>
+          <tr>
+            <td>Database &mdash; Unknowns</td>
+            <td>Reactivation sprint (TBD)</td>
+            <td>None</td>
+            <td>n/a</td>
+            <td><span class="owner-pill apex">Apex</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-number">02 &middot; Monthly Cadence</div>
+      <h2>Recurring at the month level</h2>
+      <table class="asset-table">
+        <thead><tr><th>Cadence</th><th>Frequency</th><th>Audience</th><th>Lane</th></tr></thead>
+        <tbody>
+          <tr><td>Pace review</td><td>Weekly &middot; Apex + Brooks</td><td>Internal</td><td>Ritual</td></tr>
+          <tr><td>Creative refresh</td><td>Monthly</td><td>Paid media</td><td>Creative</td></tr>
+          <tr><td>Channel-mix review</td><td>Monthly &middot; Apex + Brooks</td><td>Internal</td><td>Ritual</td></tr>
+          <tr><td>Critical-messages session</td><td>Quarterly</td><td>Apex + Brooks + Taylor + Megan + Ginny</td><td>Tab 09 ritual</td></tr>
+          <tr><td>Database sprint planning</td><td>Monthly</td><td>Apex + Megan</td><td>Tab 07</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-number">03 &middot; Dependencies</div>
+      <h2>What blocks this tab</h2>
+      <ul style="padding-left: 20px;">
+        <li>Speed-to-call SLA &mdash; pending Brooks (Tab 05 number 4)</li>
+        <li>Creative slot assignment &mdash; pending Ginny capacity decision (Tab 01 OQ #6)</li>
+        <li>Email vendor + automation platform &mdash; team-level decision</li>
+        <li>Database segment definitions &mdash; Tab 07 dependency</li>
+      </ul>
+      <div class="placeholder-box" style="margin-top: 18px;">
+        <div class="placeholder-label">v0.2 &mdash; day-level cadence grid</div>
+        <p>Day-by-day email + SMS + rep-call send calendar modeled on UPW Tab 10 pattern. Rendered per-segment once the 4 Brooks numbers land.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============ FOOTER ============ -->
+<div class="footer">
+  BM Flight Plan v0 &middot; Apex + Jesse &middot; 2026-04-22 &middot; Business Mastery November 2026 &middot; Evergreen Engine &middot; Confidential
+</div>
+
+</div><!-- /main -->
+
+<script>
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const tab = document.getElementById('tab-' + tabId);
+  if (tab) tab.classList.add('active');
+  const navItem = document.querySelector('[data-tab="' + tabId + '"]');
+  if (navItem) navItem.classList.add('active');
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => switchTab(item.getAttribute('data-tab')));
+});
+</script>
+
+</body>
+</html>
